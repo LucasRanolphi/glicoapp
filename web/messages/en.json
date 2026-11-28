@@ -1,0 +1,58 @@
+{
+  "app": {
+    "name": "GlicoApp",
+    "description": "Blood glucose logging and tracking for patients and caregivers."
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "history": "History"
+  },
+  "demo": {
+    "banner": "You are viewing sample data. Sign-up and reading entry arrive in the next steps."
+  },
+  "home": {
+    "greeting": "Tracking {name}",
+    "lastReading": "Latest reading",
+    "recordedBy": "Logged by {name}",
+    "last24h": "Last 24 hours",
+    "readingsCount": "{count, plural, =0 {No readings} one {# reading} other {# readings}}",
+    "seeHistory": "See full history"
+  },
+  "history": {
+    "title": "History",
+    "subtitle": "All readings, newest first."
+  },
+  "reading": {
+    "imported": "Imported",
+    "time": "Time",
+    "value": "Value",
+    "context": "Timing",
+    "range": "Range"
+  },
+  "range": {
+    "veryLow": "Very low",
+    "low": "Low",
+    "inRange": "In range",
+    "high": "High",
+    "veryHigh": "Very high"
+  },
+  "context": {
+    "fasting": "Fasting",
+    "beforeBreakfast": "Before breakfast",
+    "afterBreakfast": "After breakfast",
+    "beforeLunch": "Before lunch",
+    "afterLunch": "After lunch",
+    "beforeDinner": "Before dinner",
+    "afterDinner": "After dinner",
+    "bedtime": "Bedtime",
+    "overnight": "Overnight",
+    "other": "Other"
+  },
+  "language": {
+    "label": "Language",
+    "pt-BR": "Português",
+    "en": "English"
+  },
+  "disclaimer": "GlicoApp is a logging and tracking tool. It does not replace advice from a health professional."
+}

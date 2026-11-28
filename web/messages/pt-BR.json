@@ -1,0 +1,58 @@
+{
+  "app": {
+    "name": "GlicoApp",
+    "description": "Registro e acompanhamento de glicemia para pacientes e cuidadores."
+  },
+  "nav": {
+    "label": "Navegação principal",
+    "home": "Início",
+    "history": "Histórico"
+  },
+  "demo": {
+    "banner": "Você está vendo dados de exemplo. O cadastro e o registro de medições chegam nas próximas etapas."
+  },
+  "home": {
+    "greeting": "Acompanhamento de {name}",
+    "lastReading": "Última medição",
+    "recordedBy": "Registrado por {name}",
+    "last24h": "Últimas 24 horas",
+    "readingsCount": "{count, plural, =0 {Nenhuma medição} one {# medição} other {# medições}}",
+    "seeHistory": "Ver histórico completo"
+  },
+  "history": {
+    "title": "Histórico",
+    "subtitle": "Todas as medições, das mais recentes para as mais antigas."
+  },
+  "reading": {
+    "imported": "Importado",
+    "time": "Horário",
+    "value": "Valor",
+    "context": "Momento",
+    "range": "Faixa"
+  },
+  "range": {
+    "veryLow": "Muito baixo",
+    "low": "Baixo",
+    "inRange": "No alvo",
+    "high": "Alto",
+    "veryHigh": "Muito alto"
+  },
+  "context": {
+    "fasting": "Jejum",
+    "beforeBreakfast": "Antes do café",
+    "afterBreakfast": "Depois do café",
+    "beforeLunch": "Antes do almoço",
+    "afterLunch": "Depois do almoço",
+    "beforeDinner": "Antes do jantar",
+    "afterDinner": "Depois do jantar",
+    "bedtime": "Ao deitar",
+    "overnight": "Madrugada",
+    "other": "Outro"
+  },
+  "language": {
+    "label": "Idioma",
+    "pt-BR": "Português",
+    "en": "English"
+  },
+  "disclaimer": "O GlicoApp é uma ferramenta de registro e acompanhamento. Ele não substitui a orientação de um profissional de saúde."
+}

@@ -1,0 +1,74 @@
+/* GlicoApp: tokens da identidade visual (fonte única de cores e tipografia).
+   Regra: a interface usa só azul e neutros. As cores de faixa de glicemia
+   (--faixa-*) são exclusivas para mostrar valores e sempre aparecem junto
+   com texto ou ícone, nunca sozinhas. */
+
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&family=Atkinson+Hyperlegible+Mono:wght@400;600&display=swap");
+
+:root {
+  /* Tipografia (fontes pensadas para legibilidade e baixa visão) */
+  --fonte-titulo: "Lexend", "Segoe UI", system-ui, sans-serif;
+  --fonte-texto: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --fonte-numero: "Atkinson Hyperlegible Mono", ui-monospace, "Consolas", monospace;
+
+  /* Interface: tema claro */
+  --cor-fundo: #F5F7FA;
+  --cor-superficie: #FFFFFF;
+  --cor-borda: #DCE2EA;
+  --cor-texto: #1B2433;
+  --cor-texto-suave: #5B6678;
+  --cor-primaria: #2456C9;
+  --cor-primaria-hover: #1C46A6;
+  --cor-primaria-suave: #E6EDFB;
+  --cor-sobre-primaria: #FFFFFF;
+
+  /* Faixas de glicemia (padrão de cores do relatório AGP) */
+  --faixa-muito-baixo: #9B1C1C; /* < 54 mg/dL: hipoglicemia grave */
+  --faixa-baixo: #D93F36;       /* 54–69 mg/dL: hipoglicemia */
+  --faixa-alvo: #23854B;        /* 70–180 mg/dL: no alvo */
+  --faixa-alto: #C98A00;        /* 181–250 mg/dL: alto */
+  --faixa-muito-alto: #C2540A;  /* > 250 mg/dL: muito alto */
+
+  /* Forma */
+  --raio: 12px;
+  --raio-pequeno: 8px;
+  --alvo-toque: 44px;
+}
+
+/* Tema escuro */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --cor-fundo: #0F141C;
+    --cor-superficie: #18202B;
+    --cor-borda: #2A3442;
+    --cor-texto: #E6EBF2;
+    --cor-texto-suave: #9AA6B8;
+    --cor-primaria: #7FA2F0;
+    --cor-primaria-hover: #A3BDF5;
+    --cor-primaria-suave: #1E2B45;
+    --cor-sobre-primaria: #0F141C;
+    --faixa-muito-baixo: #F07A7A;
+    --faixa-baixo: #F2958F;
+    --faixa-alvo: #5CC98A;
+    --faixa-alto: #E8B84A;
+    --faixa-muito-alto: #F08A4B;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --cor-fundo: #0F141C;
+  --cor-superficie: #18202B;
+  --cor-borda: #2A3442;
+  --cor-texto: #E6EBF2;
+  --cor-texto-suave: #9AA6B8;
+  --cor-primaria: #7FA2F0;
+  --cor-primaria-hover: #A3BDF5;
+  --cor-primaria-suave: #1E2B45;
+  --cor-sobre-primaria: #0F141C;
+  --faixa-muito-baixo: #F07A7A;
+  --faixa-baixo: #F2958F;
+  --faixa-alvo: #5CC98A;
+  --faixa-alto: #E8B84A;
+  --faixa-muito-alto: #F08A4B;
+}

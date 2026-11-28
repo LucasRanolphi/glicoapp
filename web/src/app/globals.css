@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/*
+  Tokens da identidade visual (ver PROJETO.md, seção 10).
+  A interface usa só azul e neutros. As cores --range-* são exclusivas
+  para valores de glicemia e sempre aparecem com símbolo e texto.
+*/
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --line: #dce2ea;
+  --ink: #1b2433;
+  --muted: #5b6678;
+  --primary: #2456c9;
+  --primary-hover: #1c46a6;
+  --primary-soft: #e6edfb;
+  --on-primary: #ffffff;
+
+  --range-very-low: #9b1c1c;
+  --range-low: #d93f36;
+  --range-in: #23854b;
+  --range-high: #c98a00;
+  --range-very-high: #c2540a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f141c;
+    --surface: #18202b;
+    --line: #2a3442;
+    --ink: #e6ebf2;
+    --muted: #9aa6b8;
+    --primary: #7fa2f0;
+    --primary-hover: #a3bdf5;
+    --primary-soft: #1e2b45;
+    --on-primary: #0f141c;
+    --range-very-low: #f07a7a;
+    --range-low: #f2958f;
+    --range-in: #5cc98a;
+    --range-high: #e8b84a;
+    --range-very-high: #f08a4b;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f141c;
+  --surface: #18202b;
+  --line: #2a3442;
+  --ink: #e6ebf2;
+  --muted: #9aa6b8;
+  --primary: #7fa2f0;
+  --primary-hover: #a3bdf5;
+  --primary-soft: #1e2b45;
+  --on-primary: #0f141c;
+  --range-very-low: #f07a7a;
+  --range-low: #f2958f;
+  --range-in: #5cc98a;
+  --range-high: #e8b84a;
+  --range-very-high: #f08a4b;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-range-very-low: var(--range-very-low);
+  --color-range-low: var(--range-low);
+  --color-range-in: var(--range-in);
+  --color-range-high: var(--range-high);
+  --color-range-very-high: var(--range-very-high);
+
+  --font-display: var(--font-lexend), "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-atkinson), "Segoe UI", system-ui, sans-serif;
+  --font-num: var(--font-atkinson-mono), ui-monospace, Consolas, monospace;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

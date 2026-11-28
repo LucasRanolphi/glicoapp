@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="GlicoApp">
+  <!-- Ícone do PWA (tela inicial). Exportar em PNG 192x192 e 512x512 para o manifest. -->
+  <rect width="512" height="512" rx="112" fill="#2456C9"/>
+  <path d="M256 78C256 78 128 226 128 314a128 128 0 0 0 256 0C384 226 256 78 256 78Z" fill="#FFFFFF"/>
+  <polyline points="172,326 214,326 238,278 270,372 294,306 336,306" fill="none" stroke="#2456C9" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
