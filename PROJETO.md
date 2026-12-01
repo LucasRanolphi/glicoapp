@@ -173,21 +173,34 @@ Escolhida pelo baixo custo (os planos gratuitos bastam para um projeto de estudo
 
 ---
 
-## 7. Modelo de dados inicial (rascunho)
+## 7. Modelo de dados
+
+Criado na etapa 2. O script completo está em `supabase/migrations/0001_inicial.sql`.
 
 ```
-profiles          (id, nome, idioma, unidade_preferida, fuso_horario, criado_em)
-patients          (id, profile_id_dono, nome_exibicao, data_nascimento?, tipo_diabetes?)
+profiles          (id = auth.users.id, nome, idioma, unidade_preferida, fuso_horario,
+                   consentimento_em, criado_em)
+patients          (id, profile_id_dono, para_si_mesmo, nome_exibicao, data_nascimento?,
+                   tipo_diabetes?[tipo1|tipo2|gestacional|outro], criado_em)
 caregiver_links   (patient_id, caregiver_profile_id, status[pendente|ativo], alertas_ativos,
                    alerta_push, alerta_email, criado_em)
-targets           (patient_id, hipo_grave, hipo, alvo_min, alvo_max, alto, muito_alto,
-                   alerta_abaixo_de, alerta_acima_de, metas_por_momento_json?)
-glucose_readings  (id, patient_id, valor_mgdl, medido_em (UTC), momento,
-                   origem[manual|importacao], registrado_por, criado_em, atualizado_em)
-push_subscriptions(id, profile_id, endpoint, chaves, dispositivo, criado_em)
-imports           (id, patient_id, arquivo_nome, total, importados, duplicados, criado_em)
+targets           (patient_id, muito_baixo_abaixo_de 54, baixo_abaixo_de 70, alto_acima_de 180,
+                   muito_alto_acima_de 250, alerta_abaixo_de 70, alerta_acima_de 250,
+                   metas_por_momento?, atualizado_em)
+glucose_readings  (id, patient_id, valor_mgdl [20–600], medido_em (UTC), momento,
+                   origem[manual|importacao], registrado_por, atualizado_por,
+                   criado_em, atualizado_em)
 ```
 
+Previstas para as próximas etapas:
+```
+push_subscriptions(id, profile_id, endpoint, chaves, dispositivo, criado_em)   -- etapa 7
+imports           (id, patient_id, arquivo_nome, total, importados, duplicados, criado_em)  -- etapa 6
+```
+
+- **Gatilhos automáticos:** o perfil é criado no cadastro; as metas padrão são criadas junto com o paciente; e "quem registrou" e "quem alterou" são preenchidos pelo próprio banco, sem confiar no navegador.
+- **Segurança (RLS):** cada pessoa só lê os próprios dados ou os dos pacientes em que é cuidadora com vínculo **ativo**. Só o dono altera as metas e os vínculos. Uma medição pode ser alterada pelo dono do paciente ou por quem a registrou.
+- `targets` tem os mesmos 4 limites do código (`Targets` em `web/src/lib/glucose.ts`), em vez dos 6 do rascunho original.
 - `tipo_diabetes` é opcional e informativo (não altera a lógica do MVP).
 - Fase 2 adicionará tabelas `insulin_doses`, `meals`, `medications`, `notes`.
 
@@ -216,6 +229,15 @@ Decisões registradas em 28/11/2026:
 - **Sem app de loja:** o GlicoApp é um site que funciona sem instalação. Os alertas saem por **notificação no navegador + e-mail**, para que quem usa iPhone sem o atalho na tela inicial também seja avisado.
 - **Arquivo LibreView:** usar o **exemplo fictício** em `exemplos/libreview-exemplo.csv`, montado com o layout conhecido das exportações.
 
+Decisões registradas em 30/11/2026 (etapa 2):
+
+- **Região do Supabase:** o projeto ficou em **us-east-1 (Estados Unidos)**, e não em São Paulo como planejado. O dono do projeto preferiu manter assim: num projeto de estudo, a diferença é só um pequeno atraso.
+- **Como o banco é criado:** pelo script `supabase/migrations/0001_inicial.sql`, colado no SQL Editor do Supabase (ou rodado por conexão direta). Não é preciso instalar a CLI do Supabase nem o Docker.
+- **Telas de conta separadas do app:** as telas de entrar, cadastrar e senha ficam sem a navegação do app (grupos de rotas `(auth)` e `(app)` no Next.js).
+- **Perfil do paciente no primeiro acesso:** "Eu mesmo" ou "Outra pessoa" (ex.: um filho). Cada conta pode ser "o próprio paciente" uma única vez.
+- **Consentimento:** o cadastro exige marcar o aviso de dados de saúde e "não substitui o médico". A data do aceite fica guardada no perfil.
+- **Fora da etapa 2:** exclusão de conta (entra com as Configurações, porque exige uma chave secreta no servidor), login com Google (opcional) e as tabelas `push_subscriptions` e `imports` (etapas 7 e 6).
+
 ### Formato LibreView (conhecido por fontes da comunidade, sem documentação oficial)
 - Linha 1: metadados ("Glucose Data", data de geração, nome do paciente). Deve ser ignorada.
 - Linha 2: cabeçalho. As colunas relevantes para o MVP são:
@@ -240,8 +262,8 @@ O código fica em `web/` (ver `web/README.md`).
 | Etapa | Conteúdo | Situação |
 |---|---|---|
 | 1. Base | Next.js 16 + TypeScript + Tailwind, identidade visual, idiomas pt-BR/en, layout responsivo (navegação inferior no celular, lateral no computador), manifest e ícones do PWA, regras de glicemia com testes, telas de Início e Histórico com dados fictícios | ✅ Concluída em 28/11/2026 |
-| 2. Contas e banco | Projeto no Supabase, tabelas com RLS, cadastro, login e perfil do paciente | ⏳ Próxima (precisa de uma conta gratuita no Supabase) |
-| 3. Registro | Formulário de medição (valor, unidade, momento, horário), edição, exclusão e histórico real | |
+| 2. Contas e banco | Projeto no Supabase, tabelas com RLS, cadastro, login e perfil do paciente | ✅ Concluída em 30/11/2026 (as medições na tela ainda são de exemplo) |
+| 3. Registro | Formulário de medição (valor, unidade, momento, horário), edição, exclusão e histórico real | ⏳ Próxima |
 | 4. Metas e gráfico | Configuração de faixas e unidade, gráfico ao longo do tempo | |
 | 5. Cuidadores | Convite, aceite, permissões e "registrado por" | |
 | 6. Importação | CSV do LibreView e CSV genérico com mapeamento de colunas | |

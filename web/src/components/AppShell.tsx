@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
 import { MainNav } from "./MainNav";
+import { SignOutButton } from "./SignOutButton";
 
 /**
  * Estrutura responsiva:
@@ -19,8 +20,9 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
           <Logo />
         </Link>
         <MainNav variant="side" />
-        <div className="mt-auto px-2">
+        <div className="mt-auto flex flex-col gap-2 px-2">
           <LanguageSwitcher />
+          <SignOutButton />
         </div>
       </aside>
 
@@ -28,7 +30,10 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         <Link href="/" className="py-3" aria-label={t("app.name")}>
           <Logo />
         </Link>
-        <LanguageSwitcher />
+        <div className="flex items-center gap-1">
+          <LanguageSwitcher />
+          <SignOutButton />
+        </div>
       </header>
 
       <div className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">

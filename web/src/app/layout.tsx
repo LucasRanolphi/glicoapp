@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible, Atkinson_Hyperlegible_Mono, Lexend } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import { AppShell } from "@/components/AppShell";
 import "./globals.css";
 
 const lexend = Lexend({
@@ -53,9 +52,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${lexend.variable} ${atkinson.variable} ${atkinsonMono.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-        <NextIntlClientProvider>
-          <AppShell>{children}</AppShell>
-        </NextIntlClientProvider>
+        <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>
   );

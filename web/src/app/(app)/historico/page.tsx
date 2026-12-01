@@ -4,6 +4,7 @@ import { DemoBanner } from "@/components/DemoBanner";
 import { ReadingList } from "@/components/ReadingList";
 import type { GlucoseReading, GlucoseUnit } from "@/lib/glucose";
 import { getSampleReadings } from "@/lib/sample-data";
+import { requirePatient } from "@/lib/session";
 
 const UNIT: GlucoseUnit = "mg/dL";
 
@@ -13,6 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HistoryPage() {
+  await requirePatient();
   const t = await getTranslations("history");
   const format = await getFormatter();
   const readings = getSampleReadings();

@@ -1,13 +1,18 @@
 "use server";
 
-import { cookies } from "next/headers";
-import { isLocale, LOCALE_COOKIE } from "@/i18n/config";
+import { isLocale } from "@/i18n/config";
+import { writeLocaleCookie } from "@/i18n/cookie";
+import { getUserId } from "@/lib/session";
+import { createClient } from "@/lib/supabase/server";
 
 export async function setLocale(locale: string) {
   if (!isLocale(locale)) return;
-  (await cookies()).set(LOCALE_COOKIE, locale, {
-    path: "/",
-    maxAge: 60 * 60 * 24 * 365,
-    sameSite: "lax",
-  });
+  await writeLocaleCookie(locale);
+
+  // Logado: guarda também no perfil, para valer em outros aparelhos.
+  const userId = await getUserId();
+  if (userId) {
+    const supabase = await createClient();
+    await supabase.from("profiles").update({ idioma: locale }).eq("id", userId);
+  }
 }

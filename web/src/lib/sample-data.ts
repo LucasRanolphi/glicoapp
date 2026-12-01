@@ -1,10 +1,9 @@
 import type { GlucoseReading, MealContext } from "./glucose";
 
 /**
- * Dados FICTÍCIOS de demonstração, usados até existir o banco de dados (etapa 2).
+ * Medições FICTÍCIAS de demonstração, usadas até existir o registro real (etapa 3).
  * Paciente: Ana. Cuidador: Carlos (pai).
  */
-export const SAMPLE_PATIENT_NAME = "Ana";
 
 const SAMPLE: Array<[minutesAgo: number, mgdl: number, context: MealContext, by: string]> = [
   [35, 112, "fasting", "Ana"],

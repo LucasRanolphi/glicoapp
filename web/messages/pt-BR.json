@@ -9,7 +9,7 @@
     "history": "Histórico"
   },
   "demo": {
-    "banner": "Você está vendo dados de exemplo. O cadastro e o registro de medições chegam nas próximas etapas."
+    "banner": "As medições abaixo são de exemplo. O registro das suas medições chega na próxima etapa."
   },
   "home": {
     "greeting": "Acompanhamento de {name}",
@@ -54,5 +54,103 @@
     "pt-BR": "Português",
     "en": "English"
   },
-  "disclaimer": "O GlicoApp é uma ferramenta de registro e acompanhamento. Ele não substitui a orientação de um profissional de saúde."
+  "disclaimer": "O GlicoApp é uma ferramenta de registro e acompanhamento. Ele não substitui a orientação de um profissional de saúde.",
+  "form": {
+    "sending": "Enviando…",
+    "errors": {
+      "required": "Preencha este campo.",
+      "tooLong": "Use no máximo 80 caracteres.",
+      "invalidEmail": "Digite um e-mail válido, como nome@exemplo.com.",
+      "passwordTooShort": "A senha precisa ter pelo menos 8 caracteres.",
+      "passwordMismatch": "As duas senhas não são iguais.",
+      "consentRequired": "Para criar a conta, marque que você leu e concorda.",
+      "invalidDate": "Digite uma data válida, que não esteja no futuro.",
+      "invalidOption": "Escolha uma das opções da lista.",
+      "invalidCredentials": "E-mail ou senha incorretos.",
+      "emailNotConfirmed": "Seu e-mail ainda não foi confirmado. Abra o link que enviamos para a sua caixa de entrada.",
+      "emailExists": "Já existe uma conta com este e-mail.",
+      "weakPassword": "Essa senha é fácil de adivinhar. Tente uma frase mais longa.",
+      "samePassword": "A nova senha precisa ser diferente da atual.",
+      "rateLimit": "Muitas tentativas em pouco tempo. Espere alguns minutos e tente de novo.",
+      "generic": "Algo deu errado. Tente de novo em instantes.",
+      "notConfigured": "O banco de dados ainda não foi configurado.",
+      "invalidLink": "Este link expirou ou já foi usado. Peça um novo.",
+      "selfPatientExists": "Você já tem um perfil como paciente. Escolha “Outra pessoa”."
+    }
+  },
+  "auth": {
+    "email": "E-mail",
+    "password": "Senha",
+    "name": "Seu nome",
+    "passwordHint": "Pelo menos {min} caracteres. Uma frase fácil de lembrar é mais segura.",
+    "signOut": "Sair",
+    "notConfigured": "Modo de desenvolvimento: o Supabase ainda não foi configurado. Crie o arquivo web/.env.local a partir do web/.env.example.",
+    "signIn": {
+      "title": "Entrar",
+      "subtitle": "Acesse o acompanhamento de glicemia.",
+      "forgot": "Esqueci minha senha",
+      "submit": "Entrar",
+      "noAccount": "Ainda não tem conta?",
+      "createAccount": "Criar conta"
+    },
+    "signUp": {
+      "title": "Criar conta",
+      "subtitle": "Para pacientes e para quem cuida de alguém com diabetes.",
+      "consent": "Entendo que o GlicoApp guarda dados de saúde e que ele não substitui a orientação de um profissional de saúde.",
+      "submit": "Criar conta",
+      "hasAccount": "Já tem conta?",
+      "signIn": "Entrar",
+      "checkEmailTitle": "Confira seu e-mail",
+      "checkEmail": "Se {email} ainda não tiver conta, enviamos um link de confirmação para ele. Abra o link neste mesmo navegador para continuar."
+    },
+    "reset": {
+      "title": "Recuperar senha",
+      "subtitle": "Enviaremos um link para você criar uma senha nova.",
+      "submit": "Enviar link",
+      "sent": "Se existir uma conta com {email}, você vai receber um link em alguns minutos. Abra-o neste mesmo navegador.",
+      "back": "Voltar para o login"
+    },
+    "newPassword": {
+      "title": "Nova senha",
+      "subtitle": "Escolha a senha que você vai usar daqui em diante.",
+      "password": "Nova senha",
+      "confirm": "Repita a nova senha",
+      "submit": "Salvar senha"
+    }
+  },
+  "patientProfile": {
+    "title": "Para quem é o acompanhamento?",
+    "subtitle": "Você poderá acompanhar outras pessoas depois.",
+    "forWhom": "Quem vai ter a glicemia acompanhada",
+    "forWhomOptions": {
+      "eu": "Eu mesmo",
+      "outro": "Outra pessoa"
+    },
+    "forWhomHints": {
+      "eu": "Você tem diabetes e vai registrar as suas medições.",
+      "outro": "Por exemplo, um filho. Você cria e administra o acompanhamento dele."
+    },
+    "nameSelf": "Seu nome",
+    "nameOther": "Nome da pessoa",
+    "nameHint": "É o nome que aparece nas telas e nos alertas.",
+    "birthDate": "Data de nascimento",
+    "optional": "Opcional.",
+    "diabetesType": "Tipo de diabetes",
+    "diabetesTypeHint": "Opcional e só informativo: não muda nada no app.",
+    "diabetesTypes": {
+      "none": "Prefiro não informar",
+      "tipo1": "Tipo 1",
+      "tipo2": "Tipo 2",
+      "gestacional": "Gestacional",
+      "outro": "Outro"
+    },
+    "diabetesTypesHelp": {
+      "title": "O que é cada tipo?",
+      "tipo1": "O corpo deixa de produzir insulina. Costuma aparecer na infância ou juventude e exige insulina todos os dias.",
+      "tipo2": "O corpo produz insulina, mas não a usa bem. É o tipo mais comum, geralmente em adultos, e é tratado com alimentação, exercícios, remédios e às vezes insulina.",
+      "gestacional": "Aparece durante a gravidez e costuma passar depois do parto. As metas de glicemia são mais rígidas.",
+      "outro": "Outras formas, como o LADA ou o MODY, ou o diabetes causado por remédios."
+    },
+    "submit": "Continuar"
+  }
 }

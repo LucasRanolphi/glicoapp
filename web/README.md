@@ -4,10 +4,17 @@ Aplicativo web (PWA) de registro e acompanhamento de glicemia. As premissas do p
 
 ## Como rodar
 
+1. **Banco de dados (uma vez por projeto Supabase):** no painel do Supabase, abra o SQL Editor, cole o conteúdo de [`../supabase/migrations/0001_inicial.sql`](../supabase/migrations/0001_inicial.sql) e clique em Run.
+2. **Endereços de login:** em Authentication → URL Configuration, use Site URL `http://localhost:3000` e Redirect URL `http://localhost:3000/**`.
+3. **Configuração local:** copie `.env.example` para `.env.local` e preencha a Project URL e a chave **anon** (nunca a `service_role`). Sem esse arquivo, o app abre a tela de login com um aviso.
+4. Instale e rode:
+
 ```bash
 npm install
 npm run dev      # abre em http://localhost:3000
 ```
+
+> Se `npm test` falhar com `Cannot read properties of undefined (reading 'config')`, a pasta `node_modules` está inconsistente: rode `npm ci`.
 
 ## Comandos
 
@@ -24,11 +31,18 @@ npm run dev      # abre em http://localhost:3000
 ```
 messages/            textos da interface (pt-BR.json, en.json)
 scripts/             utilitários (geração de ícones)
-src/app/             páginas (App Router) e manifest do PWA
-src/components/      componentes de interface
+src/app/(app)/       telas do app (exigem login, com navegação)
+src/app/(auth)/      entrar, cadastrar, recuperar senha, nova senha
+src/app/auth/confirm/  destino dos links enviados por e-mail
+src/app/actions/     Server Actions (login, cadastro, paciente, idioma)
+src/components/      componentes de interface (form.tsx: campos de formulário)
 src/i18n/            configuração de idioma (next-intl, sem rota por idioma)
 src/lib/glucose.ts   regras de glicemia: unidades, faixas, alertas
-src/lib/sample-data.ts  dados fictícios usados até existir o banco
+src/lib/session.ts   usuário logado, perfil e paciente atual
+src/lib/supabase/    clientes do Supabase (servidor e navegador)
+src/lib/sample-data.ts  medições fictícias usadas até a etapa 3
+src/proxy.ts         renova a sessão e manda para /entrar quem não está logado
+../supabase/migrations/  tabelas, gatilhos e regras de segurança (RLS)
 ```
 
 ## Convenções
@@ -36,4 +50,6 @@ src/lib/sample-data.ts  dados fictícios usados até existir o banco
 - Glicemia é sempre guardada em **mg/dL inteiro**. mmol/L só na entrada e na exibição.
 - Cores de faixa (`text-range-*`) só em valores de glicemia, sempre com símbolo e texto (`RangeBadge`).
 - Nenhum texto fixo no código: tudo em `messages/`.
+- O acesso aos dados é garantido pelas regras do banco (RLS), não só pelas telas. Toda tabela nova precisa de RLS e de políticas no script de migração.
+- Mensagens de erro de formulário usam ícone + texto em cor neutra (o vermelho é só das faixas).
 - Esta versão do Next.js (16) tem mudanças de API. Consulte `node_modules/next/dist/docs/` antes de usar recursos novos.

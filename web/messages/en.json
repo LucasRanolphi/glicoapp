@@ -9,7 +9,7 @@
     "history": "History"
   },
   "demo": {
-    "banner": "You are viewing sample data. Sign-up and reading entry arrive in the next steps."
+    "banner": "The readings below are examples. Recording your own readings comes in the next stage."
   },
   "home": {
     "greeting": "Tracking {name}",
@@ -54,5 +54,103 @@
     "pt-BR": "Português",
     "en": "English"
   },
-  "disclaimer": "GlicoApp is a logging and tracking tool. It does not replace advice from a health professional."
+  "disclaimer": "GlicoApp is a logging and tracking tool. It does not replace advice from a health professional.",
+  "form": {
+    "sending": "Sending…",
+    "errors": {
+      "required": "Please fill in this field.",
+      "tooLong": "Use at most 80 characters.",
+      "invalidEmail": "Enter a valid email, like name@example.com.",
+      "passwordTooShort": "The password must be at least 8 characters long.",
+      "passwordMismatch": "The two passwords don't match.",
+      "consentRequired": "To create the account, confirm that you have read and agree.",
+      "invalidDate": "Enter a valid date that is not in the future.",
+      "invalidOption": "Choose one of the options in the list.",
+      "invalidCredentials": "Incorrect email or password.",
+      "emailNotConfirmed": "Your email hasn't been confirmed yet. Open the link we sent to your inbox.",
+      "emailExists": "An account with this email already exists.",
+      "weakPassword": "That password is easy to guess. Try a longer phrase.",
+      "samePassword": "The new password must be different from the current one.",
+      "rateLimit": "Too many attempts in a short time. Wait a few minutes and try again.",
+      "generic": "Something went wrong. Please try again in a moment.",
+      "notConfigured": "The database hasn't been set up yet.",
+      "invalidLink": "This link has expired or was already used. Request a new one.",
+      "selfPatientExists": "You already have a patient profile for yourself. Choose “Someone else”."
+    }
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "name": "Your name",
+    "passwordHint": "At least {min} characters. A phrase that's easy to remember is safer.",
+    "signOut": "Sign out",
+    "notConfigured": "Development mode: Supabase hasn't been set up yet. Create web/.env.local from web/.env.example.",
+    "signIn": {
+      "title": "Sign in",
+      "subtitle": "Access your glucose tracking.",
+      "forgot": "I forgot my password",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create account"
+    },
+    "signUp": {
+      "title": "Create account",
+      "subtitle": "For patients and for people caring for someone with diabetes.",
+      "consent": "I understand that GlicoApp stores health data and does not replace advice from a health professional.",
+      "submit": "Create account",
+      "hasAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "checkEmailTitle": "Check your email",
+      "checkEmail": "If {email} doesn't have an account yet, we've sent it a confirmation link. Open the link in this same browser to continue."
+    },
+    "reset": {
+      "title": "Reset password",
+      "subtitle": "We'll send you a link to create a new password.",
+      "submit": "Send link",
+      "sent": "If an account exists for {email}, you'll get a link within a few minutes. Open it in this same browser.",
+      "back": "Back to sign in"
+    },
+    "newPassword": {
+      "title": "New password",
+      "subtitle": "Choose the password you'll use from now on.",
+      "password": "New password",
+      "confirm": "Repeat the new password",
+      "submit": "Save password"
+    }
+  },
+  "patientProfile": {
+    "title": "Who is being tracked?",
+    "subtitle": "You can track other people later.",
+    "forWhom": "Whose blood glucose will be tracked",
+    "forWhomOptions": {
+      "eu": "Myself",
+      "outro": "Someone else"
+    },
+    "forWhomHints": {
+      "eu": "You have diabetes and will record your own readings.",
+      "outro": "For example, a child. You create and manage their tracking."
+    },
+    "nameSelf": "Your name",
+    "nameOther": "Their name",
+    "nameHint": "This is the name shown on screens and in alerts.",
+    "birthDate": "Date of birth",
+    "optional": "Optional.",
+    "diabetesType": "Type of diabetes",
+    "diabetesTypeHint": "Optional and for information only: it doesn't change anything in the app.",
+    "diabetesTypes": {
+      "none": "I'd rather not say",
+      "tipo1": "Type 1",
+      "tipo2": "Type 2",
+      "gestacional": "Gestational",
+      "outro": "Other"
+    },
+    "diabetesTypesHelp": {
+      "title": "What does each type mean?",
+      "tipo1": "The body stops making insulin. It usually starts in childhood or youth and requires insulin every day.",
+      "tipo2": "The body makes insulin but doesn't use it well. It's the most common type, usually in adults, and is treated with diet, exercise, medication and sometimes insulin.",
+      "gestacional": "Appears during pregnancy and usually goes away after birth. Glucose targets are stricter.",
+      "outro": "Other forms, such as LADA or MODY, or diabetes caused by medication."
+    },
+    "submit": "Continue"
+  }
 }

@@ -4,11 +4,13 @@ import { DemoBanner } from "@/components/DemoBanner";
 import { RangeBadge } from "@/components/RangeBadge";
 import { ReadingList } from "@/components/ReadingList";
 import { classify, formatGlucose, type GlucoseUnit } from "@/lib/glucose";
-import { getSampleReadings, SAMPLE_PATIENT_NAME } from "@/lib/sample-data";
+import { getSampleReadings } from "@/lib/sample-data";
+import { requirePatient } from "@/lib/session";
 
 const UNIT: GlucoseUnit = "mg/dL";
 
 export default async function HomePage() {
+  const patient = await requirePatient();
   const t = await getTranslations();
   const format = await getFormatter();
   const locale = await getLocale();
@@ -23,7 +25,7 @@ export default async function HomePage() {
       <DemoBanner />
 
       <h1 className="text-2xl font-semibold">
-        {t("home.greeting", { name: SAMPLE_PATIENT_NAME })}
+        {t("home.greeting", { name: patient.nome_exibicao })}
       </h1>
 
       <section
