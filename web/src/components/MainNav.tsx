@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 
 const ITEMS = [
   { href: "/", key: "home", icon: HomeIcon },
+  { href: "/registrar", key: "register", icon: PlusIcon },
   { href: "/historico", key: "history", icon: ListIcon },
 ] as const;
 
@@ -63,6 +64,15 @@ function HomeIcon() {
   return (
     <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />
+    </svg>
+  );
+}
+
+function PlusIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v8M8 12h8" />
     </svg>
   );
 }

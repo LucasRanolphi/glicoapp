@@ -132,6 +132,38 @@ export const MEAL_CONTEXTS = [
 
 export type MealContext = (typeof MEAL_CONTEXTS)[number];
 
+export function isMealContext(value: unknown): value is MealContext {
+  return typeof value === "string" && (MEAL_CONTEXTS as readonly string[]).includes(value);
+}
+
+/**
+ * Sugere o momento da medição pela hora do dia (0–23), no fuso do usuário.
+ * É só uma sugestão: a pessoa pode trocar no formulário.
+ */
+export function suggestMealContext(hour: number): MealContext {
+  if (hour < 5) return "overnight";
+  if (hour < 8) return "fasting";
+  if (hour < 10) return "afterBreakfast";
+  if (hour < 12) return "beforeLunch";
+  if (hour < 15) return "afterLunch";
+  if (hour < 18) return "other";
+  if (hour < 20) return "beforeDinner";
+  if (hour < 22) return "afterDinner";
+  return "bedtime";
+}
+
+/**
+ * Lê o valor digitado ("112", "6,2", "6.2") na unidade dada e devolve mg/dL
+ * inteiro, ou null se não for um número. Não confere a faixa plausível.
+ */
+export function parseGlucoseInput(raw: string, unit: GlucoseUnit): number | null {
+  const text = raw.trim().replace(",", ".");
+  if (!/^\d+(\.\d+)?$/.test(text)) return null;
+  const value = Number(text);
+  if (!Number.isFinite(value) || value <= 0) return null;
+  return toMgdl(value, unit);
+}
+
 /* ---------- Registro ---------- */
 
 export interface GlucoseReading {
@@ -140,6 +172,6 @@ export interface GlucoseReading {
   measuredAt: Date;
   context: MealContext;
   source: "manual" | "import";
-  /** Nome de quem registrou (paciente ou cuidador). */
-  recordedBy: string;
+  /** Nome de quem registrou (paciente ou cuidador), ou null se não for possível mostrar. */
+  recordedBy: string | null;
 }

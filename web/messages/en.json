@@ -6,10 +6,8 @@
   "nav": {
     "label": "Main navigation",
     "home": "Home",
-    "history": "History"
-  },
-  "demo": {
-    "banner": "The readings below are examples. Recording your own readings comes in the next stage."
+    "history": "History",
+    "register": "Record"
   },
   "home": {
     "greeting": "Tracking {name}",
@@ -17,11 +15,23 @@
     "recordedBy": "Logged by {name}",
     "last24h": "Last 24 hours",
     "readingsCount": "{count, plural, =0 {No readings} one {# reading} other {# readings}}",
-    "seeHistory": "See full history"
+    "seeHistory": "See full history",
+    "registerButton": "Record glucose",
+    "emptyTitle": "No readings yet",
+    "emptyText": "Record your first reading with the “Record glucose” button.",
+    "noneLast24h": "No readings in the last 24 hours.",
+    "saved": "Reading saved: {value}.",
+    "hypoNotice": "Low blood glucose. Follow the hypoglycemia plan your doctor gave you now. If there is confusion, fainting, or no improvement, seek emergency care.",
+    "hyperNotice": "Very high blood glucose. Follow your doctor's advice. If there is vomiting, severe drowsiness or rapid breathing, seek emergency care."
   },
   "history": {
     "title": "History",
-    "subtitle": "All readings, newest first."
+    "subtitle": "All readings, newest first.",
+    "tapToEdit": "Tap a reading to correct or delete it.",
+    "empty": "No readings yet.",
+    "registerFirst": "Record the first one",
+    "deleted": "Reading deleted.",
+    "updated": "Reading corrected."
   },
   "reading": {
     "imported": "Imported",
@@ -75,7 +85,12 @@
       "generic": "Something went wrong. Please try again in a moment.",
       "notConfigured": "The database hasn't been set up yet.",
       "invalidLink": "This link has expired or was already used. Request a new one.",
-      "selfPatientExists": "You already have a patient profile for yourself. Choose “Someone else”."
+      "selfPatientExists": "You already have a patient profile for yourself. Choose “Someone else”.",
+      "invalidNumber": "Type just the number, for example 112.",
+      "outOfRange": "Outside what the meter can measure.",
+      "glucoseEmergency": "Values below 20 or above 600 mg/dL (1.1 to 33.3 mmol/L) — “LO” or “HI” on the meter — signal an emergency. Follow your doctor's plan and seek immediate care. The reading was not saved.",
+      "futureDate": "The date and time can't be in the future.",
+      "notAllowed": "You don't have permission to change this reading."
     }
   },
   "auth": {
@@ -155,5 +170,21 @@
   },
   "a11y": {
     "skipToContent": "Skip to content"
+  },
+  "readingForm": {
+    "title": "Record glucose",
+    "subtitle": "Reading for {name}.",
+    "editTitle": "Correct reading",
+    "value": "Blood glucose ({unit})",
+    "valueHint": "Type the number shown on your meter.",
+    "contextHint": "Suggested from the time of day. It matters because the same number means different things fasting and after eating.",
+    "measuredAt": "Date and time",
+    "measuredAtHint": "Set to now. Change it only if you're logging an earlier reading.",
+    "save": "Save reading",
+    "saveChanges": "Save correction",
+    "cancel": "Cancel",
+    "delete": "Delete reading",
+    "deleteConfirm": "Delete this reading? This can't be undone.",
+    "deleteYes": "Yes, delete"
   }
 }

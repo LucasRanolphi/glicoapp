@@ -43,15 +43,23 @@ export function TextField({
   errorKey,
   hint,
   required = false,
+  inputMode,
+  max,
+  large = false,
 }: {
   name: string;
   label: string;
-  type?: "text" | "email" | "password" | "date";
+  type?: "text" | "email" | "password" | "date" | "datetime-local";
   autoComplete?: string;
   defaultValue?: string;
   errorKey?: string;
   hint?: string;
   required?: boolean;
+  /** Teclado do celular (ex.: "numeric" abre só números). */
+  inputMode?: "numeric" | "decimal";
+  max?: string;
+  /** Campo com número grande, para o valor da glicemia. */
+  large?: boolean;
 }) {
   const id = `campo-${name}`;
   const describedBy = [hint && `${id}-dica`, errorKey && `${id}-erro`].filter(Boolean).join(" ");
@@ -73,9 +81,11 @@ export function TextField({
         autoComplete={autoComplete}
         defaultValue={defaultValue}
         required={required}
+        inputMode={inputMode}
+        max={max}
         aria-invalid={errorKey ? true : undefined}
         aria-describedby={describedBy || undefined}
-        className={INPUT_CLASS}
+        className={large ? `${INPUT_CLASS} min-h-16 font-num text-3xl font-semibold tabular-nums` : INPUT_CLASS}
       />
       <FieldError id={`${id}-erro`} errorKey={errorKey} />
     </div>

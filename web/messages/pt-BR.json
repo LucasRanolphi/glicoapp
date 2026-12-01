@@ -6,10 +6,8 @@
   "nav": {
     "label": "Navegação principal",
     "home": "Início",
-    "history": "Histórico"
-  },
-  "demo": {
-    "banner": "As medições abaixo são de exemplo. O registro das suas medições chega na próxima etapa."
+    "history": "Histórico",
+    "register": "Registrar"
   },
   "home": {
     "greeting": "Acompanhamento de {name}",
@@ -17,11 +15,23 @@
     "recordedBy": "Registrado por {name}",
     "last24h": "Últimas 24 horas",
     "readingsCount": "{count, plural, =0 {Nenhuma medição} one {# medição} other {# medições}}",
-    "seeHistory": "Ver histórico completo"
+    "seeHistory": "Ver histórico completo",
+    "registerButton": "Registrar glicemia",
+    "emptyTitle": "Nenhuma medição ainda",
+    "emptyText": "Registre a primeira medição pelo botão “Registrar glicemia”.",
+    "noneLast24h": "Nenhuma medição nas últimas 24 horas.",
+    "saved": "Medição registrada: {value}.",
+    "hypoNotice": "Glicemia baixa. Siga agora o plano que o seu médico indicou para hipoglicemia. Se houver confusão, desmaio ou se não melhorar, procure atendimento de emergência (SAMU 192).",
+    "hyperNotice": "Glicemia muito alta. Siga a orientação do seu médico. Se houver vômitos, muita sonolência ou respiração acelerada, procure atendimento de emergência (SAMU 192)."
   },
   "history": {
     "title": "Histórico",
-    "subtitle": "Todas as medições, das mais recentes para as mais antigas."
+    "subtitle": "Todas as medições, das mais recentes para as mais antigas.",
+    "tapToEdit": "Toque numa medição para corrigir ou apagar.",
+    "empty": "Ainda não há medições.",
+    "registerFirst": "Registrar a primeira",
+    "deleted": "Medição apagada.",
+    "updated": "Medição corrigida."
   },
   "reading": {
     "imported": "Importado",
@@ -75,7 +85,12 @@
       "generic": "Algo deu errado. Tente de novo em instantes.",
       "notConfigured": "O banco de dados ainda não foi configurado.",
       "invalidLink": "Este link expirou ou já foi usado. Peça um novo.",
-      "selfPatientExists": "Você já tem um perfil como paciente. Escolha “Outra pessoa”."
+      "selfPatientExists": "Você já tem um perfil como paciente. Escolha “Outra pessoa”.",
+      "invalidNumber": "Digite só o número, por exemplo 112.",
+      "outOfRange": "Fora do que o aparelho consegue medir.",
+      "glucoseEmergency": "Valores abaixo de 20 ou acima de 600 mg/dL (1,1 a 33,3 mmol/L) — “LO” ou “HI” no aparelho — indicam uma emergência. Siga o plano do seu médico e procure atendimento imediato (SAMU 192). A medição não foi salva.",
+      "futureDate": "A data e a hora não podem estar no futuro.",
+      "notAllowed": "Você não tem permissão para alterar esta medição."
     }
   },
   "auth": {
@@ -155,5 +170,21 @@
   },
   "a11y": {
     "skipToContent": "Pular para o conteúdo"
+  },
+  "readingForm": {
+    "title": "Registrar glicemia",
+    "subtitle": "Medição de {name}.",
+    "editTitle": "Corrigir medição",
+    "value": "Glicemia ({unit})",
+    "valueHint": "Digite o número que aparece no aparelho.",
+    "contextHint": "Sugerimos pela hora do dia. Importa porque o mesmo número significa coisas diferentes em jejum e depois de comer.",
+    "measuredAt": "Data e hora",
+    "measuredAtHint": "Já vem com a hora atual. Mude só se estiver anotando uma medição antiga.",
+    "save": "Salvar medição",
+    "saveChanges": "Salvar correção",
+    "cancel": "Cancelar",
+    "delete": "Apagar medição",
+    "deleteConfirm": "Apagar esta medição? Não dá para desfazer.",
+    "deleteYes": "Sim, apagar"
   }
 }

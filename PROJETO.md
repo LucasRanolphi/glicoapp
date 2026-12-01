@@ -236,7 +236,18 @@ Decisões registradas em 30/11/2026 (etapa 2):
 - **Telas de conta separadas do app:** as telas de entrar, cadastrar e senha ficam sem a navegação do app (grupos de rotas `(auth)` e `(app)` no Next.js).
 - **Perfil do paciente no primeiro acesso:** "Eu mesmo" ou "Outra pessoa" (ex.: um filho). Cada conta pode ser "o próprio paciente" uma única vez.
 - **Consentimento:** o cadastro exige marcar o aviso de dados de saúde e "não substitui o médico". A data do aceite fica guardada no perfil.
+- **Contraste e acessibilidade:** as cores das faixas no tema claro foram escurecidas e a borda dos campos de formulário ganhou mais contraste, para cumprir a WCAG AA. A skill `/acessibilidade` (`.claude/skills/acessibilidade/`) revisa contraste, toque, rótulos, teclado e leitor de tela sempre que uma tela muda.
 - **Fora da etapa 2:** exclusão de conta (entra com as Configurações, porque exige uma chave secreta no servidor), login com Google (opcional) e as tabelas `push_subscriptions` e `imports` (etapas 7 e 6).
+
+Decisões registradas em 30/11/2026 (etapa 3):
+
+- **Valores fora de 20–600 mg/dL ("LO"/"HI" no glicosímetro):** **não são salvos.** O app mostra um alerta de emergência, que orienta a seguir o plano do médico e procurar atendimento (SAMU 192). Isso substitui o "pedir confirmação" da seção 3.2.
+- **Momento sugerido pela hora do dia** (ex.: 7h → Jejum, 22h → Ao deitar). A pessoa pode trocar.
+- **Data e hora** vêm preenchidas com "agora", no fuso do perfil. Não se aceita medição no futuro (tolerância de 5 minutos).
+- **Aviso depois de salvar:** abaixo do limite de alerta (padrão 70), lembrar o plano de hipoglicemia; acima do limite (padrão 250), lembrar a orientação médica. Não é alarme médico.
+- **Corrigir e apagar:** pelo histórico. Apagar pede confirmação. O banco só permite alterar ao dono do paciente ou a quem registrou.
+- **"Registrado por":** por enquanto mostra só o nome do próprio usuário. Os nomes dos cuidadores chegam na etapa 5, que precisa de uma regra no banco para ler o nome de quem compartilha o paciente.
+- Os dados de exemplo (`sample-data.ts`) foram removidos.
 
 ### Formato LibreView (conhecido por fontes da comunidade, sem documentação oficial)
 - Linha 1: metadados ("Glucose Data", data de geração, nome do paciente). Deve ser ignorada.
@@ -262,9 +273,9 @@ O código fica em `web/` (ver `web/README.md`).
 | Etapa | Conteúdo | Situação |
 |---|---|---|
 | 1. Base | Next.js 16 + TypeScript + Tailwind, identidade visual, idiomas pt-BR/en, layout responsivo (navegação inferior no celular, lateral no computador), manifest e ícones do PWA, regras de glicemia com testes, telas de Início e Histórico com dados fictícios | ✅ Concluída em 28/11/2026 |
-| 2. Contas e banco | Projeto no Supabase, tabelas com RLS, cadastro, login e perfil do paciente | ✅ Concluída em 30/11/2026 (as medições na tela ainda são de exemplo) |
-| 3. Registro | Formulário de medição (valor, unidade, momento, horário), edição, exclusão e histórico real | ⏳ Próxima |
-| 4. Metas e gráfico | Configuração de faixas e unidade, gráfico ao longo do tempo | |
+| 2. Contas e banco | Projeto no Supabase, tabelas com RLS, cadastro, login e perfil do paciente | ✅ Concluída em 30/11/2026 |
+| 3. Registro | Formulário de medição (valor, unidade, momento, horário), edição, exclusão e histórico real | ✅ Concluída em 30/11/2026 |
+| 4. Metas e gráfico | Configuração de faixas e unidade, gráfico ao longo do tempo | ⏳ Próxima |
 | 5. Cuidadores | Convite, aceite, permissões e "registrado por" | |
 | 6. Importação | CSV do LibreView e CSV genérico com mapeamento de colunas | |
 | 7. Alertas | Push no navegador + e-mail, com repetição em hipoglicemia | |

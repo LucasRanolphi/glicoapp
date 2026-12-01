@@ -14,7 +14,7 @@ npm install
 npm run dev      # abre em http://localhost:3000
 ```
 
-> Se `npm test` falhar com `Cannot read properties of undefined (reading 'config')`, a pasta `node_modules` está inconsistente: rode `npm ci`.
+> Se `npm test` falhar em todos os arquivos com `Cannot read properties of undefined (reading 'config')`, o terminal está na pasta com a letra do disco minúscula (`c:\PROJETO\web`). O Vitest carrega o próprio módulo duas vezes. Entre na pasta com a letra maiúscula (`cd C:\PROJETO\web`; no Git Bash, `cd /c && cd /c/PROJETO/web`) e rode de novo.
 
 ## Comandos
 
@@ -40,7 +40,8 @@ src/i18n/            configuração de idioma (next-intl, sem rota por idioma)
 src/lib/glucose.ts   regras de glicemia: unidades, faixas, alertas
 src/lib/session.ts   usuário logado, perfil e paciente atual
 src/lib/supabase/    clientes do Supabase (servidor e navegador)
-src/lib/sample-data.ts  medições fictícias usadas até a etapa 3
+src/lib/readings.ts  ler medições e metas do banco
+src/lib/datetime.ts  hora local do usuário ↔ UTC
 src/proxy.ts         renova a sessão e manda para /entrar quem não está logado
 ../supabase/migrations/  tabelas, gatilhos e regras de segurança (RLS)
 ```
