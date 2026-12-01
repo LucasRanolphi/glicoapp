@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { PatientEditForm, TargetsForm, UnitForm } from "@/components/SettingsForms";
 import { formatGlucose } from "@/lib/glucose";
@@ -26,6 +27,26 @@ export default async function SettingsPage() {
   return (
     <div className="flex max-w-xl flex-col gap-10">
       <h1 className="text-2xl font-semibold">{t("title")}</h1>
+
+      <nav aria-label={t("moreLabel")}>
+        <ul className="flex flex-col divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
+          {([
+            ["/cuidadores", "linkCaregivers"],
+            ["/importar", "linkImport"],
+            ["/alertas", "linkAlerts"],
+          ] as const).map(([href, key]) => (
+            <li key={href}>
+              <Link href={href} className="flex min-h-14 items-center justify-between gap-3 px-4 font-bold hover:bg-primary-soft">
+                <span>
+                  <span className="block">{t(key)}</span>
+                  <span className="block text-sm font-normal text-muted">{t(`${key}Hint`)}</span>
+                </span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <section aria-labelledby="unidade" className="flex flex-col gap-3">
         <h2 id="unidade" className="text-lg font-semibold">

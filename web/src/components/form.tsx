@@ -144,13 +144,16 @@ export function CheckboxField({
   label,
   errorKey,
   defaultChecked,
+  idSuffix,
 }: {
   name: string;
   label: React.ReactNode;
   errorKey?: string;
   defaultChecked?: boolean;
+  /** Para repetir o mesmo campo na página sem repetir o id. */
+  idSuffix?: string;
 }) {
-  const id = `campo-${name}`;
+  const id = idSuffix ? `campo-${name}-${idSuffix}` : `campo-${name}`;
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="flex min-h-11 items-start gap-3">

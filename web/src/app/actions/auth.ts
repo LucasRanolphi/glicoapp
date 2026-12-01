@@ -57,6 +57,8 @@ export async function signUp(_prev: FormState | undefined, formData: FormData): 
   const email = field(formData, "email");
   const password = formData.get("password");
   const consent = formData.get("consent") === "on";
+  // Depois de confirmar o e-mail: o convite que trouxe a pessoa, ou o perfil do paciente.
+  const next = safeNextPath(formData.get("next"), "/perfil-paciente");
   const values = { nome, email };
 
   if (!isSupabaseConfigured()) return { error: "notConfigured", values };
@@ -78,13 +80,13 @@ export async function signUp(_prev: FormState | undefined, formData: FormData): 
     options: {
       // Lidos pelo gatilho handle_new_user (supabase/migrations/0001_inicial.sql).
       data: { nome, idioma: await getLocale(), consentimento: "true" },
-      emailRedirectTo: `${await siteOrigin()}/auth/confirm?next=/perfil-paciente`,
+      emailRedirectTo: `${await siteOrigin()}/auth/confirm?next=${encodeURIComponent(next)}`,
     },
   });
   if (error) return { error: authErrorKey(error.code), values };
 
   // Com a confirmação de e-mail desligada no Supabase, a sessão já vem pronta.
-  if (data.session) redirect("/perfil-paciente");
+  if (data.session) redirect(next);
 
   // Por segurança, o Supabase responde do mesmo jeito quando o e-mail já
   // existe. Por isso a tela só diz "confira seu e-mail".

@@ -35,7 +35,7 @@ export default async function SignInPage({ searchParams }: PageProps<"/entrar">)
 
       <p>
         {t("signIn.noAccount")}{" "}
-        <Link href="/cadastrar" className="font-bold text-primary underline underline-offset-4">
+        <Link href={next ? `/cadastrar?next=${encodeURIComponent(next)}` : "/cadastrar"} className="font-bold text-primary underline underline-offset-4">
           {t("signIn.createAccount")}
         </Link>
       </p>

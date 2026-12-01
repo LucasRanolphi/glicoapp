@@ -59,7 +59,7 @@ function redirectKeepingCookies(url: URL, from: NextResponse) {
 
 export const config = {
   matcher: [
-    // Tudo, menos arquivos estáticos, ícones e o manifest do PWA.
-    "/((?!_next/static|_next/image|icons/|favicon.ico|icon.png|apple-icon.png|manifest.webmanifest|.*\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    // Tudo, menos arquivos estáticos, ícones, o manifest e o service worker do PWA.
+    "/((?!_next/static|_next/image|icons/|favicon.ico|icon.png|apple-icon.png|manifest.webmanifest|sw.js|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };

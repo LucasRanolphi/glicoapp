@@ -2,7 +2,7 @@
 export const GUEST_ONLY_PATHS = ["/entrar", "/cadastrar", "/recuperar-senha"] as const;
 
 /** Rotas abertas sem login (além das telas acima). */
-const PUBLIC_PREFIXES = ["/auth/"] as const;
+const PUBLIC_PREFIXES = ["/auth/", "/api/alertas/"] as const;
 
 function matches(pathname: string, path: string) {
   return pathname === path || pathname.startsWith(`${path}/`);

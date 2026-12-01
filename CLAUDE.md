@@ -17,8 +17,9 @@ App web (PWA) de acompanhamento de glicemia para pacientes e cuidadores. **Proje
 - Ao fechar uma decisão, registre-a em `PROJETO.md`.
 
 ## Estado atual (30/11/2026)
-- Etapas 1 (base), 2 (contas e banco no Supabase) e 3 (registro de medições) concluídas.
-- O projeto no Supabase (`ykpsbcasaoqzrskgltue`, região us-east-1) já tem a migração `0001_inicial.sql` aplicada. O `web/.env.local` existe só na máquina do usuário.
-- Próxima: **etapa 4 (metas, unidade e gráfico)**.
+- Etapas 1 a 4 concluídas. O código das etapas 5 (cuidadores), 6 (importação) e 7 (alertas) também está pronto.
+- O projeto no Supabase (`ykpsbcasaoqzrskgltue`, região us-east-1) tem a migração `0001_inicial.sql` aplicada. **A `0002_cuidadores_importacao_alertas.sql` ainda não foi aplicada:** sem ela, as telas de Cuidadores, Importar e Alertas dão erro.
+- O `web/.env.local` (URL, chave anon e chaves VAPID) existe só na máquina do usuário.
+- Próxima: **etapa 8 (publicação)**, que liga também o e-mail e a repetição dos alertas. O usuário pediu para parar antes dela.
 - Ao mexer em telas ou cores, use a skill `/acessibilidade`.
 - O trabalho está no branch `etapa-2-supabase` (ainda não juntado ao `main`).

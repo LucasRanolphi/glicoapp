@@ -7,7 +7,6 @@ import {
   type GlucoseReading,
   type Targets,
 } from "./glucose";
-import { getProfile, getUserId } from "./session";
 import { createClient } from "./supabase/server";
 
 interface ReadingRow {
@@ -21,20 +20,30 @@ interface ReadingRow {
 
 const READING_COLUMNS = "id, valor_mgdl, medido_em, momento, origem, registrado_por";
 
-/**
- * Nome de quem registrou. Por enquanto só o próprio usuário pode ser lido
- * (regra do banco). Os nomes dos cuidadores chegam na etapa 5.
- */
-async function toReading(row: ReadingRow): Promise<GlucoseReading> {
-  const [userId, profile] = await Promise.all([getUserId(), getProfile()]);
-  return {
+/** Nomes (id → nome) de quem registrou. A regra do banco só mostra quem acompanha o mesmo paciente. */
+export const getProfileNames = cache(async (ids: string): Promise<Map<string, string>> => {
+  const list = ids.split(",").filter(Boolean);
+  if (!list.length) return new Map();
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("profiles")
+    .select("id, nome")
+    .in("id", list)
+    .overrideTypes<{ id: string; nome: string }[], { merge: false }>();
+  return new Map((data ?? []).map((p) => [p.id, p.nome]));
+});
+
+async function toReadings(rows: ReadingRow[]): Promise<GlucoseReading[]> {
+  const ids = [...new Set(rows.map((r) => r.registrado_por).filter((id): id is string => !!id))].sort();
+  const names = await getProfileNames(ids.join(","));
+  return rows.map((row) => ({
     id: row.id,
     valueMgdl: row.valor_mgdl,
     measuredAt: new Date(row.medido_em),
     context: isMealContext(row.momento) ? row.momento : "other",
     source: row.origem === "importacao" ? "import" : "manual",
-    recordedBy: row.registrado_por && row.registrado_por === userId ? (profile?.nome ?? null) : null,
-  };
+    recordedBy: (row.registrado_por && names.get(row.registrado_por)) ?? null,
+  }));
 }
 
 /** Medições do paciente, das mais recentes para as mais antigas. */
@@ -63,7 +72,7 @@ export async function listReadings(
     if (!data || data.length < to - offset + 1) break;
   }
 
-  return Promise.all(rows.map(toReading));
+  return toReadings(rows);
 }
 
 const PAGE_SIZE = 1000;
@@ -80,7 +89,7 @@ export async function getReading(id: string): Promise<GlucoseReading | null> {
     .select(READING_COLUMNS)
     .eq("id", id)
     .maybeSingle<ReadingRow>();
-  return data ? toReading(data) : null;
+  return data ? (await toReadings([data]))[0] : null;
 }
 
 interface TargetsRow {

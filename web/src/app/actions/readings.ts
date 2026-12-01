@@ -3,7 +3,10 @@
 import { redirect } from "next/navigation";
 import { localInputToDate } from "@/lib/datetime";
 import { field, type FormState } from "@/lib/forms";
-import { isMealContext, isPlausible, parseGlucoseInput } from "@/lib/glucose";
+import { getLocale, getTranslations } from "next-intl/server";
+import { dispatchAlert } from "@/lib/alerts";
+import { alertFor, classify, formatGlucose, isMealContext, isPlausible, parseGlucoseInput } from "@/lib/glucose";
+import { getTargets } from "@/lib/readings";
 import { getProfile, requirePatient } from "@/lib/session";
 import { DEFAULT_TIME_ZONE } from "@/i18n/config";
 import { createClient } from "@/lib/supabase/server";
@@ -68,6 +71,32 @@ export async function saveReading(
     .select("id")
     .single<{ id: string }>();
   if (dbError || !data) return { error: "generic", values };
+
+  // Fora dos limites de aviso: avisa quem acompanha o paciente.
+  const { alerts, targets } = await getTargets(patient.id);
+  const kind = alertFor(mgdl!, alerts);
+  if (kind) {
+    const t = await getTranslations();
+    const locale = await getLocale();
+    const time = new Intl.DateTimeFormat(locale, { timeZone, hour: "2-digit", minute: "2-digit" }).format(measuredAt!);
+    await dispatchAlert({
+      readingId: data.id,
+      patientId: patient.id,
+      kind,
+      message: (alertId) => ({
+        title: t(`alerts.${kind}Title`, { name: patient.nome_exibicao }),
+        body: t("alerts.body", {
+          value: formatGlucose(mgdl!, unit, locale),
+          unit,
+          range: t(`range.${classify(mgdl!, targets)}`),
+          time,
+          by: profile?.nome ?? "",
+        }),
+        url: `/alerta/${alertId}`,
+        urgent: kind === "hypo",
+      }),
+    }).catch(() => undefined); // o alerta nunca impede salvar a medição
+  }
 
   redirect(`/?registrada=${data.id}`);
 }

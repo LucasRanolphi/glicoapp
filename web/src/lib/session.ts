@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
 import { isSupabaseConfigured } from "./supabase/env";
@@ -46,22 +47,38 @@ export const getProfile = cache(async (): Promise<Profile | null> => {
   return data;
 });
 
-/**
- * Paciente acompanhado na tela. Por enquanto: o próprio usuário, se ele for
- * paciente; senão o primeiro que ele criou ou acompanha. A troca entre
- * pacientes chega com os cuidadores (etapa 5).
- */
-export const getCurrentPatient = cache(async (): Promise<Patient | null> => {
-  const userId = await requireUserId();
+/** Cookie com o paciente escolhido na tela (para quem acompanha mais de um). */
+export const PATIENT_COOKIE = "glicoapp_paciente";
+
+/** Todos os pacientes que o usuário criou ou acompanha como cuidador. */
+export const listAccessiblePatients = cache(async (): Promise<Patient[]> => {
+  await requireUserId();
   const supabase = await createClient();
   const { data } = await supabase
     .from("patients")
     .select("id, profile_id_dono, para_si_mesmo, nome_exibicao, data_nascimento, tipo_diabetes")
     .order("criado_em")
     .overrideTypes<Patient[], { merge: false }>();
-  if (!data?.length) return null;
-  const owned = data.filter((p) => p.profile_id_dono === userId);
-  return owned.find((p) => p.para_si_mesmo) ?? owned[0] ?? data[0];
+  return data ?? [];
+});
+
+/**
+ * Paciente acompanhado na tela: o escolhido (cookie), se o usuário ainda
+ * tiver acesso; senão o próprio usuário, se for paciente; senão o primeiro
+ * que ele criou ou acompanha.
+ */
+export const getCurrentPatient = cache(async (): Promise<Patient | null> => {
+  const userId = await requireUserId();
+  const patients = await listAccessiblePatients();
+  if (!patients.length) return null;
+  const chosen = (await cookies()).get(PATIENT_COOKIE)?.value;
+  const owned = patients.filter((p) => p.profile_id_dono === userId);
+  return (
+    patients.find((p) => p.id === chosen) ??
+    owned.find((p) => p.para_si_mesmo) ??
+    owned[0] ??
+    patients[0]
+  );
 });
 
 /** Garante que há um paciente; no primeiro acesso, leva ao cadastro do perfil. */

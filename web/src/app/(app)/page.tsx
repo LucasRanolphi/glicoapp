@@ -23,7 +23,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
   const latest = readings[0] ?? (await listReadings(patient.id, { limit: 1 }))[0];
 
   // Logo depois de registrar: confirmação e, se for o caso, aviso de saúde.
-  const { registrada } = await searchParams;
+  const { registrada, convite } = await searchParams;
   const saved =
     typeof registrada === "string"
       ? (readings.find((r) => r.id === registrada) ?? (await getReading(registrada)))
@@ -47,6 +47,12 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
           {t("home.registerButton")}
         </Link>
       </div>
+
+      {convite === "aceito" && (
+        <FormNotice>
+          <p className="font-bold">{t("home.inviteAccepted", { name: patient.nome_exibicao })}</p>
+        </FormNotice>
+      )}
 
       {saved && (
         <FormNotice>

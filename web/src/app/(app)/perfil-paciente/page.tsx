@@ -26,6 +26,7 @@ export default async function PatientProfilePage() {
         <p className="text-muted">{t("subtitle")}</p>
       </div>
       <PatientProfileForm selfName={profile?.nome ?? ""} canChooseSelf />
+      <p className="rounded-lg border border-line bg-surface px-4 py-3 text-sm">{t("inviteHint")}</p>
     </div>
   );
 }

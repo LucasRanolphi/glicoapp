@@ -249,6 +249,16 @@ Decisões registradas em 30/11/2026 (etapa 3):
 - **"Registrado por":** por enquanto mostra só o nome do próprio usuário. Os nomes dos cuidadores chegam na etapa 5, que precisa de uma regra no banco para ler o nome de quem compartilha o paciente.
 - Os dados de exemplo (`sample-data.ts`) foram removidos.
 
+Decisões registradas em 30/11/2026 (etapas 4 a 7):
+
+- **Gráfico:** feito em SVG próprio, sem biblioteca. Mostra a faixa-alvo como banda verde-clara e cada ponto com **cor e formato** da faixa (▼ baixo, ● no alvo, ▲ alto; um traço extra marca "muito"). Tem dica ao passar o mouse ou o dedo, navegação pelas setas do teclado com anúncio para leitor de tela, e a mesma informação em tabela.
+- **Períodos do gráfico:** 24 h, 7, 30 e 90 dias, ou datas escolhidas. O resumo mostra **% de medições no alvo** (meta comum: mais de 70%), média e distribuição por faixa. Com medições de ponta de dedo, o "% no alvo" é uma aproximação do "tempo no alvo" do consenso, que usa sensor contínuo.
+- **Ajustes:** unidade (mg/dL ou mmol/L) por pessoa; metas e limites de aviso por paciente, editáveis só pelo dono, com botão para voltar ao padrão; edição dos dados do paciente. As metas por momento do dia ficam para depois.
+- **Cuidadores (etapa 5):** convite por **link** (vale 7 dias e serve para uma pessoa), que pode ser enviado por WhatsApp, e-mail ou mensagem. Quem abre o link, logado, vê de quem é o convite e aceita. Quem não tem conta cria uma e volta direto ao convite. O dono remove cuidadores, e o cuidador pode deixar de acompanhar. Quem acompanha mais de um paciente troca na página Cuidadores. Quem acompanha o mesmo paciente vê o nome um do outro ("Registrado por Carlos").
+- **Importação (etapa 6):** o arquivo é lido **no navegador** (com prévia) e o servidor confere tudo de novo. LibreView em inglês ou português, reconhecido automaticamente: entram as leituras automáticas (tipo 0) e de escaneamento (tipo 1). Outros formatos usam a escolha manual das colunas. Medições repetidas (mesmo minuto e valor, de qualquer origem) são ignoradas. O limite é de 30 000 medições por arquivo, e as importadas entram com momento "Outro".
+- **Alertas (etapa 7):** notificação no navegador (Web Push, com chaves VAPID) para **todos que acompanham o paciente, menos quem registrou**: o dono e os cuidadores ativos com alertas ligados. O alerta de hipoglicemia fica na tela até alguém tocar, e tocar marca o alerta como aberto. Cada cuidador pode silenciar os alertas por paciente.
+- **E-mail e repetição em 15 minutos:** o código está pronto, mas precisa de chaves secretas no servidor (`SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `CRON_SECRET`) e de um agendador (Vercel Cron). **Ligar na etapa 8.**
+
 ### Formato LibreView (conhecido por fontes da comunidade, sem documentação oficial)
 - Linha 1: metadados ("Glucose Data", data de geração, nome do paciente). Deve ser ignorada.
 - Linha 2: cabeçalho. As colunas relevantes para o MVP são:
@@ -275,11 +285,11 @@ O código fica em `web/` (ver `web/README.md`).
 | 1. Base | Next.js 16 + TypeScript + Tailwind, identidade visual, idiomas pt-BR/en, layout responsivo (navegação inferior no celular, lateral no computador), manifest e ícones do PWA, regras de glicemia com testes, telas de Início e Histórico com dados fictícios | ✅ Concluída em 28/11/2026 |
 | 2. Contas e banco | Projeto no Supabase, tabelas com RLS, cadastro, login e perfil do paciente | ✅ Concluída em 30/11/2026 |
 | 3. Registro | Formulário de medição (valor, unidade, momento, horário), edição, exclusão e histórico real | ✅ Concluída em 30/11/2026 |
-| 4. Metas e gráfico | Configuração de faixas e unidade, gráfico ao longo do tempo | ⏳ Próxima |
-| 5. Cuidadores | Convite, aceite, permissões e "registrado por" | |
-| 6. Importação | CSV do LibreView e CSV genérico com mapeamento de colunas | |
-| 7. Alertas | Push no navegador + e-mail, com repetição em hipoglicemia | |
-| 8. Publicação | Deploy na Vercel | |
+| 4. Metas e gráfico | Configuração de faixas e unidade, gráfico ao longo do tempo | ✅ Concluída em 30/11/2026 |
+| 5. Cuidadores | Convite, aceite, permissões e "registrado por" | ✅ Código pronto em 30/11/2026 (falta aplicar a migração 0002 no Supabase) |
+| 6. Importação | CSV do LibreView e CSV genérico com mapeamento de colunas | ✅ Código pronto em 30/11/2026 (idem) |
+| 7. Alertas | Push no navegador + e-mail, com repetição em hipoglicemia | ✅ Push pronto em 30/11/2026 (idem). E-mail e repetição ficam prontos, mas só ligam na publicação |
+| 8. Publicação | Deploy na Vercel | ⏳ Próxima |
 
 ---
 

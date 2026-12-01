@@ -6,7 +6,7 @@ import { signUp } from "@/app/actions/auth";
 import { CheckboxField, FormAlert, FormNotice, SubmitButton, TextField, useFocusFirstError } from "@/components/form";
 import { PASSWORD_MIN_LENGTH } from "@/lib/forms";
 
-export function SignUpForm() {
+export function SignUpForm({ next }: { next?: string }) {
   const t = useTranslations("auth");
   const [state, action] = useActionState(signUp, undefined);
   const formRef = useFocusFirstError(state);
@@ -23,6 +23,7 @@ export function SignUpForm() {
   return (
     <form ref={formRef} action={action} className="flex flex-col gap-5" noValidate>
       <FormAlert errorKey={state?.error} />
+      {next && <input type="hidden" name="next" value={next} />}
       <TextField
         name="nome"
         label={t("name")}
