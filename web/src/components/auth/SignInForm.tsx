@@ -4,14 +4,15 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { signIn } from "@/app/actions/auth";
-import { FormAlert, SubmitButton, TextField } from "@/components/form";
+import { FormAlert, SubmitButton, TextField, useFocusFirstError } from "@/components/form";
 
 export function SignInForm({ next }: { next?: string }) {
   const t = useTranslations("auth");
   const [state, action] = useActionState(signIn, undefined);
+  const formRef = useFocusFirstError(state);
 
   return (
-    <form action={action} className="flex flex-col gap-5" noValidate>
+    <form ref={formRef} action={action} className="flex flex-col gap-5" noValidate>
       <FormAlert errorKey={state?.error} />
       {next && <input type="hidden" name="next" value={next} />}
       <TextField

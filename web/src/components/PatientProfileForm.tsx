@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useActionState, useState } from "react";
 import { createPatient } from "@/app/actions/patient";
-import { FormAlert, SelectField, SubmitButton, TextField } from "@/components/form";
+import { FormAlert, SelectField, SubmitButton, TextField, useFocusFirstError } from "@/components/form";
 import { DIABETES_TYPES } from "@/lib/forms";
 
 export function PatientProfileForm({
@@ -17,13 +17,14 @@ export function PatientProfileForm({
 }) {
   const t = useTranslations("patientProfile");
   const [state, action] = useActionState(createPatient, undefined);
+  const formRef = useFocusFirstError(state);
   const [forWhom, setForWhom] = useState<"eu" | "outro">(
     (state?.values?.paraQuem as "eu" | "outro") ?? (canChooseSelf ? "eu" : "outro"),
   );
   const nameDefault = state?.values?.nome ?? (forWhom === "eu" ? selfName : "");
 
   return (
-    <form action={action} className="flex flex-col gap-6" noValidate>
+    <form ref={formRef} action={action} className="flex flex-col gap-6" noValidate>
       <FormAlert errorKey={state?.error} />
 
       <fieldset className="flex flex-col gap-2">

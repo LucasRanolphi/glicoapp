@@ -3,13 +3,14 @@
 import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { requestPasswordReset, updatePassword } from "@/app/actions/auth";
-import { FormAlert, FormNotice, SubmitButton, TextField } from "@/components/form";
+import { FormAlert, FormNotice, SubmitButton, TextField, useFocusFirstError } from "@/components/form";
 import { PASSWORD_MIN_LENGTH } from "@/lib/forms";
 
 /** Passo 1: pede o e-mail e envia o link de recuperação. */
 export function RequestResetForm() {
   const t = useTranslations("auth");
   const [state, action] = useActionState(requestPasswordReset, undefined);
+  const formRef = useFocusFirstError(state);
 
   if (state?.done) {
     return (
@@ -20,7 +21,7 @@ export function RequestResetForm() {
   }
 
   return (
-    <form action={action} className="flex flex-col gap-5" noValidate>
+    <form ref={formRef} action={action} className="flex flex-col gap-5" noValidate>
       <FormAlert errorKey={state?.error} />
       <TextField
         name="email"
@@ -40,9 +41,10 @@ export function RequestResetForm() {
 export function NewPasswordForm() {
   const t = useTranslations("auth");
   const [state, action] = useActionState(updatePassword, undefined);
+  const formRef = useFocusFirstError(state);
 
   return (
-    <form action={action} className="flex flex-col gap-5" noValidate>
+    <form ref={formRef} action={action} className="flex flex-col gap-5" noValidate>
       <FormAlert errorKey={state?.error} />
       <TextField
         name="password"

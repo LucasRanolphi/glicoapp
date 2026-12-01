@@ -12,7 +12,7 @@ export const RANGE_TEXT_CLASS: Record<RangeKey, string> = {
 /** Selo de faixa: cor + símbolo + texto (nunca só a cor). */
 export function RangeBadge({ range, size = "md" }: { range: RangeKey; size?: "sm" | "md" }) {
   const t = useTranslations("range");
-  const sizing = size === "sm" ? "px-2 py-0.5 text-xs" : "px-2.5 py-1 text-sm";
+  const sizing = size === "sm" ? "px-2 py-0.5 text-sm" : "px-2.5 py-1 text-base";
 
   return (
     <span

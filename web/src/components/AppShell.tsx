@@ -15,8 +15,15 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="md:flex md:min-h-screen">
+      {/* Primeiro item do Tab: leva direto ao conteúdo, sem passar pelo menu (WCAG 2.4.1). */}
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-lg focus:bg-primary focus:px-4 focus:font-bold focus:text-on-primary"
+      >
+        {t("a11y.skipToContent")}
+      </a>
       <aside className="hidden md:flex md:w-60 md:shrink-0 md:flex-col md:gap-8 md:border-r md:border-line md:bg-surface md:px-4 md:py-6">
-        <Link href="/" className="px-2" aria-label={t("app.name")}>
+        <Link href="/" className="inline-flex min-h-11 items-center px-2" aria-label={t("app.name")}>
           <Logo />
         </Link>
         <MainNav variant="side" />
@@ -37,7 +44,11 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
       </header>
 
       <div className="flex-1 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
-        <main className="mx-auto w-full max-w-3xl px-[max(16px,env(safe-area-inset-left))] py-6 md:px-8 md:py-10">
+        <main
+          id="conteudo"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-3xl px-[max(16px,env(safe-area-inset-left))] py-6 md:px-8 md:py-10"
+        >
           {children}
         </main>
         <footer className="mx-auto max-w-3xl px-4 pb-8 text-sm text-muted md:px-8">

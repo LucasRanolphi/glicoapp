@@ -1,7 +1,23 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
+import type { FormState } from "@/lib/forms";
+
+/**
+ * Depois de um envio com erro, leva o cursor ao primeiro campo inválido.
+ * Assim o leitor de tela lê o campo e a mensagem de erro (WCAG 3.3.1).
+ * O erro geral (FormAlert) já é anunciado por role="alert".
+ */
+export function useFocusFirstError(state: FormState | undefined) {
+  const formRef = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    if (!state?.fieldErrors) return;
+    formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+  }, [state]);
+  return formRef;
+}
 
 const INPUT_CLASS =
   "min-h-12 w-full rounded-lg border border-field bg-surface px-3 text-ink aria-[invalid=true]:border-2 aria-[invalid=true]:border-ink";

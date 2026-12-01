@@ -152,5 +152,8 @@
       "outro": "Other forms, such as LADA or MODY, or diabetes caused by medication."
     },
     "submit": "Continue"
+  },
+  "a11y": {
+    "skipToContent": "Skip to content"
   }
 }

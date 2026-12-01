@@ -31,7 +31,7 @@ export async function ReadingList({
               </span>
               <span className="text-sm text-muted">{unit}</span>
             </p>
-            <p className="truncate text-sm text-muted">
+            <p className="text-sm text-muted">
               {t(`context.${r.context}`)} · {t("home.recordedBy", { name: r.recordedBy })}
             </p>
           </div>

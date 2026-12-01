@@ -24,7 +24,7 @@ export default async function ResetPasswordPage() {
         href="/entrar"
         className="inline-flex min-h-11 w-fit items-center font-bold text-primary underline underline-offset-4"
       >
-        ← {t("reset.back")}
+        <span aria-hidden="true">←</span> {t("reset.back")}
       </Link>
     </div>
   );

@@ -3,12 +3,13 @@
 import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { signUp } from "@/app/actions/auth";
-import { CheckboxField, FormAlert, FormNotice, SubmitButton, TextField } from "@/components/form";
+import { CheckboxField, FormAlert, FormNotice, SubmitButton, TextField, useFocusFirstError } from "@/components/form";
 import { PASSWORD_MIN_LENGTH } from "@/lib/forms";
 
 export function SignUpForm() {
   const t = useTranslations("auth");
   const [state, action] = useActionState(signUp, undefined);
+  const formRef = useFocusFirstError(state);
 
   if (state?.done) {
     return (
@@ -20,7 +21,7 @@ export function SignUpForm() {
   }
 
   return (
-    <form action={action} className="flex flex-col gap-5" noValidate>
+    <form ref={formRef} action={action} className="flex flex-col gap-5" noValidate>
       <FormAlert errorKey={state?.error} />
       <TextField
         name="nome"

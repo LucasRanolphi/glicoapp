@@ -65,7 +65,7 @@ export default async function HomePage() {
           href="/historico"
           className="inline-flex min-h-11 w-fit items-center font-bold text-primary underline-offset-4 hover:underline"
         >
-          {t("home.seeHistory")} →
+          {t("home.seeHistory")} <span aria-hidden="true">→</span>
         </Link>
       </section>
     </div>

@@ -152,5 +152,8 @@
       "outro": "Outras formas, como o LADA ou o MODY, ou o diabetes causado por remédios."
     },
     "submit": "Continuar"
+  },
+  "a11y": {
+    "skipToContent": "Pular para o conteúdo"
   }
 }
