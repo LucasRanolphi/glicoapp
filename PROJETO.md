@@ -286,7 +286,7 @@ O código fica em `web/` (ver `web/README.md`).
 | 2. Contas e banco | Projeto no Supabase, tabelas com RLS, cadastro, login e perfil do paciente | ✅ Concluída em 30/11/2026 |
 | 3. Registro | Formulário de medição (valor, unidade, momento, horário), edição, exclusão e histórico real | ✅ Concluída em 30/11/2026 |
 | 4. Metas e gráfico | Configuração de faixas e unidade, gráfico ao longo do tempo | ✅ Concluída em 30/11/2026 |
-| 5. Cuidadores | Convite, aceite, permissões e "registrado por" | ✅ Código pronto em 30/11/2026 (falta aplicar a migração 0002 no Supabase) |
+| 5. Cuidadores | Convite, aceite, permissões e "registrado por" | ✅ Código pronto em 30/11/2026 (migração 0002 aplicada no Supabase) |
 | 6. Importação | CSV do LibreView e CSV genérico com mapeamento de colunas | ✅ Código pronto em 30/11/2026 (idem) |
 | 7. Alertas | Push no navegador + e-mail, com repetição em hipoglicemia | ✅ Push pronto em 30/11/2026 (idem). E-mail e repetição ficam prontos, mas só ligam na publicação |
 | 8. Publicação | Deploy na Vercel | ⏳ Próxima |
