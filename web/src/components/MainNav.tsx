@@ -7,7 +7,9 @@ import { useTranslations } from "next-intl";
 const ITEMS = [
   { href: "/", key: "home", icon: HomeIcon },
   { href: "/registrar", key: "register", icon: PlusIcon },
+  { href: "/grafico", key: "chart", icon: ChartIcon },
   { href: "/historico", key: "history", icon: ListIcon },
+  { href: "/configuracoes", key: "settings", icon: GearIcon },
 ] as const;
 
 export function MainNav({ variant }: { variant: "side" | "bottom" }) {
@@ -48,7 +50,7 @@ export function MainNav({ variant }: { variant: "side" | "bottom" }) {
             <Link
               href={href}
               aria-current={isActive(href) ? "page" : undefined}
-              className="flex min-h-16 flex-col items-center justify-center gap-1 text-sm font-bold text-muted aria-[current=page]:text-primary"
+              className="flex min-h-16 flex-col items-center justify-center gap-1 px-0.5 text-center text-[0.8125rem] leading-tight font-bold text-muted aria-[current=page]:text-primary"
             >
               <Icon />
               {t(key)}
@@ -73,6 +75,26 @@ function PlusIcon() {
     <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
       <circle cx="12" cy="12" r="9" />
       <path d="M12 8v8M8 12h8" />
+    </svg>
+  );
+}
+
+function ChartIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 3v18h18" />
+      <path d="m7 15 4-5 3 3 5-6" />
+    </svg>
+  );
+}
+
+function GearIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
+      <circle cx="16" cy="6" r="2" />
+      <circle cx="10" cy="12" r="2" />
+      <circle cx="18" cy="18" r="2" />
     </svg>
   );
 }

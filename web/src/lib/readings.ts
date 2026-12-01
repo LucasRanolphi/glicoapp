@@ -40,20 +40,36 @@ async function toReading(row: ReadingRow): Promise<GlucoseReading> {
 /** Medições do paciente, das mais recentes para as mais antigas. */
 export async function listReadings(
   patientId: string,
-  { since, limit = 500 }: { since?: Date; limit?: number } = {},
+  { since, until, limit = 500 }: { since?: Date; until?: Date; limit?: number } = {},
 ): Promise<GlucoseReading[]> {
   const supabase = await createClient();
-  let query = supabase
-    .from("glucose_readings")
-    .select(READING_COLUMNS)
-    .eq("patient_id", patientId)
-    .order("medido_em", { ascending: false })
-    .limit(limit);
-  if (since) query = query.gte("medido_em", since.toISOString());
+  const rows: ReadingRow[] = [];
 
-  const { data } = await query.overrideTypes<ReadingRow[], { merge: false }>();
-  return Promise.all((data ?? []).map(toReading));
+  // O Supabase devolve no máximo 1000 linhas por consulta: busca em páginas.
+  for (let offset = 0; offset < limit; offset += PAGE_SIZE) {
+    const to = Math.min(offset + PAGE_SIZE, limit) - 1;
+    let query = supabase
+      .from("glucose_readings")
+      .select(READING_COLUMNS)
+      .eq("patient_id", patientId)
+      .order("medido_em", { ascending: false })
+      .order("id")
+      .range(offset, to);
+    if (since) query = query.gte("medido_em", since.toISOString());
+    if (until) query = query.lt("medido_em", until.toISOString());
+
+    const { data } = await query.overrideTypes<ReadingRow[], { merge: false }>();
+    rows.push(...(data ?? []));
+    if (!data || data.length < to - offset + 1) break;
+  }
+
+  return Promise.all(rows.map(toReading));
 }
+
+const PAGE_SIZE = 1000;
+
+/** Teto de medições num período do gráfico (90 dias de sensor ≈ 8 640). */
+export const MAX_PERIOD_READINGS = 20_000;
 
 /** Uma medição pelo id (só se o usuário tiver acesso a ela). */
 export async function getReading(id: string): Promise<GlucoseReading | null> {

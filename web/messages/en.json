@@ -7,7 +7,9 @@
     "label": "Main navigation",
     "home": "Home",
     "history": "History",
-    "register": "Record"
+    "register": "Record",
+    "chart": "Chart",
+    "settings": "Settings"
   },
   "home": {
     "greeting": "Tracking {name}",
@@ -90,7 +92,9 @@
       "outOfRange": "Outside what the meter can measure.",
       "glucoseEmergency": "Values below 20 or above 600 mg/dL (1.1 to 33.3 mmol/L) — “LO” or “HI” on the meter — signal an emergency. Follow your doctor's plan and seek immediate care. The reading was not saved.",
       "futureDate": "The date and time can't be in the future.",
-      "notAllowed": "You don't have permission to change this reading."
+      "notAllowed": "You don't have permission to change this reading.",
+      "targetsOrder": "Ranges must be in order: very low < low < high < very high.",
+      "alertsOrder": "The “below” warning must be lower than the “above” warning."
     }
   },
   "auth": {
@@ -186,5 +190,65 @@
     "delete": "Delete reading",
     "deleteConfirm": "Delete this reading? This can't be undone.",
     "deleteYes": "Yes, delete"
+  },
+  "chart": {
+    "title": "Chart",
+    "subtitle": "{name}'s blood glucose over time.",
+    "periodLabel": "Period",
+    "presets": {
+      "1d": "24 hours",
+      "7d": "7 days",
+      "30d": "30 days",
+      "90d": "90 days"
+    },
+    "custom": "Choose dates",
+    "from": "From",
+    "to": "To",
+    "apply": "Show",
+    "summary": "Period summary",
+    "inRange": "In range",
+    "inRangeHint": "Of the readings in the period. The usual goal is over 70%.",
+    "mean": "Average",
+    "count": "Readings",
+    "distribution": "Readings by range",
+    "chartTitle": "Blood glucose over time",
+    "howTo": "The light green band is the target ({low} to {high} {unit}). Hover or drag to see each reading; with the keyboard, use the arrow keys.",
+    "roleDescription": "chart",
+    "label": "Chart with {count, plural, one {# reading} other {# readings}}. Use the arrow keys to hear each one.",
+    "empty": "No readings in this period.",
+    "tableToggle": "Show as table ({count, plural, one {# reading} other {# readings}})"
+  },
+  "settings": {
+    "title": "Settings",
+    "save": "Save",
+    "saved": "Saved.",
+    "unitTitle": "Unit",
+    "unitLegend": "How to show blood glucose",
+    "unitMgdlHint": "Standard in Brazil and the US. E.g. 100 mg/dL.",
+    "unitMmolHint": "Used in Europe and Canada. E.g. 5.6 mmol/L.",
+    "targetsTitle": "{name}'s targets",
+    "targetsIntro": "Default ranges follow the International Consensus on Time in Range. Children, pregnant women and older adults often have different targets: adjust them as advised by the doctor.",
+    "rangesLegend": "Ranges ({unit})",
+    "alertsLegend": "Warnings ({unit})",
+    "targets": {
+      "muitoBaixo": "Very low: below",
+      "baixo": "Low: below",
+      "alto": "High: above",
+      "muitoAlto": "Very high: above",
+      "alertaAbaixo": "Warn below",
+      "alertaAcima": "Warn above"
+    },
+    "targetsHints": {
+      "muitoBaixo": "Severe hypoglycemia. Default: 54 mg/dL.",
+      "baixo": "Hypoglycemia; also where the target starts. Default: 70.",
+      "alto": "Where the target ends. Default: 180.",
+      "muitoAlto": "Default: 250.",
+      "alertaAbaixo": "Shows the hypoglycemia warning (and, in stage 7, alerts caregivers). Default: 70.",
+      "alertaAcima": "Shows the very-high warning. Default: 250."
+    },
+    "resetTargets": "Restore the default targets",
+    "targetsReadOnly": "Only the person who created this tracking can change the targets.",
+    "patientTitle": "Patient details",
+    "patientReadOnly": "Only the person who created this tracking can change these details."
   }
 }

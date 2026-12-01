@@ -7,7 +7,9 @@
     "label": "Navegação principal",
     "home": "Início",
     "history": "Histórico",
-    "register": "Registrar"
+    "register": "Registrar",
+    "chart": "Gráfico",
+    "settings": "Ajustes"
   },
   "home": {
     "greeting": "Acompanhamento de {name}",
@@ -90,7 +92,9 @@
       "outOfRange": "Fora do que o aparelho consegue medir.",
       "glucoseEmergency": "Valores abaixo de 20 ou acima de 600 mg/dL (1,1 a 33,3 mmol/L) — “LO” ou “HI” no aparelho — indicam uma emergência. Siga o plano do seu médico e procure atendimento imediato (SAMU 192). A medição não foi salva.",
       "futureDate": "A data e a hora não podem estar no futuro.",
-      "notAllowed": "Você não tem permissão para alterar esta medição."
+      "notAllowed": "Você não tem permissão para alterar esta medição.",
+      "targetsOrder": "As faixas precisam estar em ordem: muito baixo < baixo < alto < muito alto.",
+      "alertsOrder": "O aviso de “abaixo” precisa ser menor que o de “acima”."
     }
   },
   "auth": {
@@ -186,5 +190,65 @@
     "delete": "Apagar medição",
     "deleteConfirm": "Apagar esta medição? Não dá para desfazer.",
     "deleteYes": "Sim, apagar"
+  },
+  "chart": {
+    "title": "Gráfico",
+    "subtitle": "Glicemia de {name} ao longo do tempo.",
+    "periodLabel": "Período",
+    "presets": {
+      "1d": "24 horas",
+      "7d": "7 dias",
+      "30d": "30 dias",
+      "90d": "90 dias"
+    },
+    "custom": "Escolher datas",
+    "from": "De",
+    "to": "Até",
+    "apply": "Mostrar",
+    "summary": "Resumo do período",
+    "inRange": "No alvo",
+    "inRangeHint": "Das medições do período. A meta comum é mais de 70%.",
+    "mean": "Média",
+    "count": "Medições",
+    "distribution": "Medições por faixa",
+    "chartTitle": "Glicemia ao longo do tempo",
+    "howTo": "A faixa verde-clara é o alvo ({low} a {high} {unit}). Passe o dedo ou o mouse para ver cada medição; com o teclado, use as setas.",
+    "roleDescription": "gráfico",
+    "label": "Gráfico com {count, plural, one {# medição} other {# medições}}. Use as setas para ouvir cada uma.",
+    "empty": "Nenhuma medição neste período.",
+    "tableToggle": "Ver em tabela ({count, plural, one {# medição} other {# medições}})"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "save": "Salvar",
+    "saved": "Salvo.",
+    "unitTitle": "Unidade",
+    "unitLegend": "Como mostrar a glicemia",
+    "unitMgdlHint": "Padrão no Brasil. Ex.: 100 mg/dL.",
+    "unitMmolHint": "Usada na Europa e no Canadá. Ex.: 5,6 mmol/L.",
+    "targetsTitle": "Metas de {name}",
+    "targetsIntro": "As faixas padrão seguem o Consenso Internacional de Tempo no Alvo. Crianças, gestantes e idosos costumam ter metas diferentes: ajuste conforme a orientação do médico.",
+    "rangesLegend": "Faixas ({unit})",
+    "alertsLegend": "Avisos ({unit})",
+    "targets": {
+      "muitoBaixo": "Muito baixo: abaixo de",
+      "baixo": "Baixo: abaixo de",
+      "alto": "Alto: acima de",
+      "muitoAlto": "Muito alto: acima de",
+      "alertaAbaixo": "Avisar abaixo de",
+      "alertaAcima": "Avisar acima de"
+    },
+    "targetsHints": {
+      "muitoBaixo": "Hipoglicemia grave. Padrão: 54 mg/dL.",
+      "baixo": "Hipoglicemia; também é o início do alvo. Padrão: 70.",
+      "alto": "Fim do alvo. Padrão: 180.",
+      "muitoAlto": "Padrão: 250.",
+      "alertaAbaixo": "Mostra o aviso de hipoglicemia (e, na etapa 7, avisa os cuidadores). Padrão: 70.",
+      "alertaAcima": "Mostra o aviso de glicemia muito alta. Padrão: 250."
+    },
+    "resetTargets": "Voltar para as metas padrão",
+    "targetsReadOnly": "Só quem criou o acompanhamento pode mudar as metas.",
+    "patientTitle": "Dados do paciente",
+    "patientReadOnly": "Só quem criou o acompanhamento pode mudar estes dados."
   }
 }
