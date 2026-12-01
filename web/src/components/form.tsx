@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useFormStatus } from "react-dom";
 
 const INPUT_CLASS =
-  "min-h-12 w-full rounded-lg border border-line bg-surface px-3 text-ink aria-[invalid=true]:border-2 aria-[invalid=true]:border-ink";
+  "min-h-12 w-full rounded-lg border border-field bg-surface px-3 text-ink aria-[invalid=true]:border-2 aria-[invalid=true]:border-ink";
 
 /** Mensagem de erro de um campo. Usa ícone + texto (o vermelho é só das faixas de glicemia). */
 function FieldError({ id, errorKey }: { id: string; errorKey?: string }) {

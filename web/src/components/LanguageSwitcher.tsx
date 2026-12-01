@@ -30,7 +30,7 @@ export function LanguageSwitcher() {
             router.refresh();
           });
         }}
-        className="min-h-11 rounded-lg border border-line bg-surface px-2 text-ink"
+        className="min-h-11 rounded-lg border border-field bg-surface px-2 text-ink"
       >
         {LOCALES.map((l) => (
           <option key={l} value={l}>

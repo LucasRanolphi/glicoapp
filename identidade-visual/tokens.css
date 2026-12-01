@@ -15,6 +15,7 @@
   --cor-fundo: #F5F7FA;
   --cor-superficie: #FFFFFF;
   --cor-borda: #DCE2EA;
+  --cor-borda-campo: #7D8797; /* campos de formulário: contraste mínimo 3:1 */
   --cor-texto: #1B2433;
   --cor-texto-suave: #5B6678;
   --cor-primaria: #2456C9;
@@ -24,10 +25,10 @@
 
   /* Faixas de glicemia (padrão de cores do relatório AGP) */
   --faixa-muito-baixo: #9B1C1C; /* < 54 mg/dL: hipoglicemia grave */
-  --faixa-baixo: #D93F36;       /* 54–69 mg/dL: hipoglicemia */
-  --faixa-alvo: #23854B;        /* 70–180 mg/dL: no alvo */
-  --faixa-alto: #C98A00;        /* 181–250 mg/dL: alto */
-  --faixa-muito-alto: #C2540A;  /* > 250 mg/dL: muito alto */
+  --faixa-baixo: #C4302A;       /* 54–69 mg/dL: hipoglicemia */
+  --faixa-alvo: #1F7A44;        /* 70–180 mg/dL: no alvo */
+  --faixa-alto: #8F6500;        /* 181–250 mg/dL: alto */
+  --faixa-muito-alto: #B04A08;  /* > 250 mg/dL: muito alto */
 
   /* Forma */
   --raio: 12px;
@@ -42,6 +43,7 @@
     --cor-fundo: #0F141C;
     --cor-superficie: #18202B;
     --cor-borda: #2A3442;
+    --cor-borda-campo: #6B7A8F;
     --cor-texto: #E6EBF2;
     --cor-texto-suave: #9AA6B8;
     --cor-primaria: #7FA2F0;
@@ -60,6 +62,7 @@
   --cor-fundo: #0F141C;
   --cor-superficie: #18202B;
   --cor-borda: #2A3442;
+  --cor-borda-campo: #6B7A8F;
   --cor-texto: #E6EBF2;
   --cor-texto-suave: #9AA6B8;
   --cor-primaria: #7FA2F0;

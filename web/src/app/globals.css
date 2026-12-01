@@ -9,6 +9,7 @@
   --bg: #f5f7fa;
   --surface: #ffffff;
   --line: #dce2ea;
+  --field: #7d8797; /* borda de campos: contraste mínimo 3:1 */
   --ink: #1b2433;
   --muted: #5b6678;
   --primary: #2456c9;
@@ -17,10 +18,10 @@
   --on-primary: #ffffff;
 
   --range-very-low: #9b1c1c;
-  --range-low: #d93f36;
-  --range-in: #23854b;
-  --range-high: #c98a00;
-  --range-very-high: #c2540a;
+  --range-low: #c4302a;
+  --range-in: #1f7a44;
+  --range-high: #8f6500;
+  --range-very-high: #b04a08;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -29,6 +30,7 @@
     --bg: #0f141c;
     --surface: #18202b;
     --line: #2a3442;
+    --field: #6b7a8f;
     --ink: #e6ebf2;
     --muted: #9aa6b8;
     --primary: #7fa2f0;
@@ -48,6 +50,7 @@
   --bg: #0f141c;
   --surface: #18202b;
   --line: #2a3442;
+  --field: #6b7a8f;
   --ink: #e6ebf2;
   --muted: #9aa6b8;
   --primary: #7fa2f0;
@@ -65,6 +68,7 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-line: var(--line);
+  --color-field: var(--field);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-primary: var(--primary);
