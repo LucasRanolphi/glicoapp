@@ -264,6 +264,10 @@ Decisões registradas em 01/12/2026 (etapa 8, publicação):
 - **Código no GitHub:** repositório **público** em https://github.com/LucasRanolphi/glicoapp, para servir de portfólio (gratuito). As chaves secretas (`web/.env.local`) nunca vão para o GitHub. Antes de publicar, todo o histórico foi conferido e não tem nenhuma chave.
 - **E-mail escondido:** os salvamentos (commits) usam o e-mail privado do GitHub (`213232121+LucasRanolphi@users.noreply.github.com`), e não o e-mail pessoal. O histórico anterior foi corrigido antes do primeiro envio.
 - **Versão oficial:** o trabalho do branch `etapa-2-supabase` foi juntado ao `main`, que é a versão que a Vercel publica.
+- **App no ar:** https://glicoapp-kappa.vercel.app (Vercel, plano gratuito Hobby, pasta raiz `web`). Cada envio ao `main` no GitHub publica uma versão nova sozinho. O link também está no README.
+- **Chaves na Vercel:** as 3 que começam com `NEXT_PUBLIC_` são do tipo **Config**, porque são públicas de propósito e a Vercel não aceita que sejam "Secret". `VAPID_PRIVATE_KEY` e `VAPID_SUBJECT` são **Secret**. Lição aprendida: gravar os valores pelo Git Bash (`vercel env update`), porque o PowerShell coloca um caractere invisível (BOM) no começo do valor.
+- **Supabase (Authentication → URL Configuration):** Site URL = `https://glicoapp-kappa.vercel.app`. Redirect URLs = o mesmo endereço com `/**` e também `http://localhost:3000/**`, para continuar rodando no computador. Testado: login e link de "esqueci a senha" funcionam no site publicado.
+- **Ainda não ligado (etapa 8b):** alerta por e-mail e repetição do alerta de hipoglicemia. Faltam `NEXT_PUBLIC_SITE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `ALERT_EMAIL_FROM`, `CRON_SECRET` e o agendador.
 
 ### Formato LibreView (conhecido por fontes da comunidade, sem documentação oficial)
 - Linha 1: metadados ("Glucose Data", data de geração, nome do paciente). Deve ser ignorada.
@@ -295,7 +299,7 @@ O código fica em `web/` (ver `web/README.md`).
 | 5. Cuidadores | Convite, aceite, permissões e "registrado por" | ✅ Código pronto em 30/11/2026 (migração 0002 aplicada no Supabase) |
 | 6. Importação | CSV do LibreView e CSV genérico com mapeamento de colunas | ✅ Código pronto em 30/11/2026 (idem) |
 | 7. Alertas | Push no navegador + e-mail, com repetição em hipoglicemia | ✅ Push pronto em 30/11/2026 (idem). E-mail e repetição ficam prontos, mas só ligam na publicação |
-| 8. Publicação | Deploy na Vercel | ⏳ Em andamento: código no GitHub em 01/12/2026; falta a Vercel |
+| 8. Publicação | Deploy na Vercel | ✅ No ar em 01/12/2026 (https://glicoapp-kappa.vercel.app). Falta ligar o e-mail e a repetição dos alertas (8b) |
 
 ---
 

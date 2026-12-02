@@ -20,6 +20,7 @@ App web (PWA) de acompanhamento de glicemia para pacientes e cuidadores. **Proje
 - Etapas 1 a 4 concluídas. O código das etapas 5 (cuidadores), 6 (importação) e 7 (alertas) também está pronto.
 - O projeto no Supabase (`ykpsbcasaoqzrskgltue`, região us-east-1) tem as migrações `0001` e `0002` aplicadas (30/11/2026).
 - O `web/.env.local` (URL, chave anon e chaves VAPID) existe só na máquina do usuário.
-- **Etapa 8 (publicação) em andamento (01/12/2026):** o código está no GitHub, em repositório público (https://github.com/LucasRanolphi/glicoapp). Falta a Vercel e, depois, o e-mail e a repetição dos alertas.
+- **Etapa 8 (publicação) feita em 01/12/2026:** código no GitHub, em repositório público (https://github.com/LucasRanolphi/glicoapp), e app no ar na Vercel (https://glicoapp-kappa.vercel.app). Cada envio ao `main` publica sozinho. A pasta `web` está ligada ao projeto da Vercel pela CLI (`npx vercel`, já logada). Grave chaves pelo Git Bash, nunca pelo PowerShell (BOM).
+- Falta a **etapa 8b**: e-mail e repetição dos alertas (ver PROJETO.md seção 9, decisões de 01/12/2026).
 - Ao mexer em telas ou cores, use a skill `/acessibilidade`.
 - O trabalho está no `main` (o `etapa-2-supabase` já foi juntado). Os commits usam o e-mail noreply do GitHub, nunca o pessoal.
