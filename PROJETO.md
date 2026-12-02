@@ -259,6 +259,12 @@ Decisões registradas em 30/11/2026 (etapas 4 a 7):
 - **Alertas (etapa 7):** notificação no navegador (Web Push, com chaves VAPID) para **todos que acompanham o paciente, menos quem registrou**: o dono e os cuidadores ativos com alertas ligados. O alerta de hipoglicemia fica na tela até alguém tocar, e tocar marca o alerta como aberto. Cada cuidador pode silenciar os alertas por paciente.
 - **E-mail e repetição em 15 minutos:** o código está pronto, mas precisa de chaves secretas no servidor (`SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `CRON_SECRET`) e de um agendador (Vercel Cron). **Ligar na etapa 8.**
 
+Decisões registradas em 01/12/2026 (etapa 8, publicação):
+
+- **Código no GitHub:** repositório **público** em https://github.com/LucasRanolphi/glicoapp, para servir de portfólio (gratuito). As chaves secretas (`web/.env.local`) nunca vão para o GitHub. Antes de publicar, todo o histórico foi conferido e não tem nenhuma chave.
+- **E-mail escondido:** os salvamentos (commits) usam o e-mail privado do GitHub (`213232121+LucasRanolphi@users.noreply.github.com`), e não o e-mail pessoal. O histórico anterior foi corrigido antes do primeiro envio.
+- **Versão oficial:** o trabalho do branch `etapa-2-supabase` foi juntado ao `main`, que é a versão que a Vercel publica.
+
 ### Formato LibreView (conhecido por fontes da comunidade, sem documentação oficial)
 - Linha 1: metadados ("Glucose Data", data de geração, nome do paciente). Deve ser ignorada.
 - Linha 2: cabeçalho. As colunas relevantes para o MVP são:
@@ -289,7 +295,7 @@ O código fica em `web/` (ver `web/README.md`).
 | 5. Cuidadores | Convite, aceite, permissões e "registrado por" | ✅ Código pronto em 30/11/2026 (migração 0002 aplicada no Supabase) |
 | 6. Importação | CSV do LibreView e CSV genérico com mapeamento de colunas | ✅ Código pronto em 30/11/2026 (idem) |
 | 7. Alertas | Push no navegador + e-mail, com repetição em hipoglicemia | ✅ Push pronto em 30/11/2026 (idem). E-mail e repetição ficam prontos, mas só ligam na publicação |
-| 8. Publicação | Deploy na Vercel | ⏳ Próxima |
+| 8. Publicação | Deploy na Vercel | ⏳ Em andamento: código no GitHub em 01/12/2026; falta a Vercel |
 
 ---
 
