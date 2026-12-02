@@ -7,6 +7,10 @@
   Aplicativo web (PWA) responsivo, em português e inglês.
 </p>
 
+<p align="center">
+  👉 <strong><a href="https://glicoapp-kappa.vercel.app">Experimente o app: glicoapp-kappa.vercel.app</a></strong>
+</p>
+
 > ⚠️ **Projeto de estudo**, feito para aprendizado e portfólio, com dados fictícios. O GlicoApp **não substitui orientação médica**, não sugere doses e não é um dispositivo médico de alarme.
 
 ---
@@ -64,5 +68,7 @@ Veja o passo a passo em [`web/README.md`](web/README.md). Em resumo: crie um pro
 ---
 
 ## English summary
+
+**Live demo:** https://glicoapp-kappa.vercel.app
 
 **GlicoApp** is a study project: a responsive web app (PWA) for people with diabetes and their caregivers to log blood glucose readings (mg/dL or mmol/L), view trends on a chart with configurable target ranges, invite family members to follow along, import LibreView/CSV files, and send browser push alerts when a reading is dangerously low or high. Built with Next.js 16, TypeScript, Tailwind CSS and Supabase (with Row Level Security), with a strong focus on accessibility (WCAG AA, color-blind-safe range indicators, low-vision-friendly fonts). Available in Portuguese and English. *Not a medical device; for learning purposes only, using fictional data.*
